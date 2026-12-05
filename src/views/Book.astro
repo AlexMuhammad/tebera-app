@@ -1,6 +1,6 @@
 ---
-import { hotel } from '@/config/hotel';
-import { type Lang, t } from '@/i18n/ui';
+import { hotel, rooms } from '@/config/hotel';
+import { type Lang, rupiah, t } from '@/i18n/ui';
 import SiteLayout from '@/layouts/SiteLayout.astro';
 
 interface Props {
@@ -10,6 +10,16 @@ const { lang } = Astro.props;
 const d = t(lang);
 const b = d.bookPage;
 const w = d.wa;
+const info = rooms.map((r, i) => ({
+  name: r.name,
+  img: r.img,
+  alt: d.rooms[i].alt,
+  line: d.rooms[i].line,
+  bed: d.rooms[i].bed,
+  guests: d.guests(r.guests),
+  price: rupiah(r.price, lang),
+}));
+const first = info[0];
 ---
 
 <SiteLayout
@@ -21,13 +31,13 @@ const w = d.wa;
 >
   <section class="section" id="form" aria-labelledby="form-h">
     <div class="wrap">
-      <div class="section-head">
+      <div class="tb-book-head">
         <h1 id="form-h">{b.h1}</h1>
-        <p>{b.lead}</p>
+        <p class="t-lead">{b.lead}</p>
       </div>
-      <div class="grid grid--top">
+      <div class="tb-book">
         <form
-          class="form span-6"
+          class="form tb-book__form"
           action={`https://wa.me/${hotel.whatsapp}`}
           method="post"
           enctype="text/plain"
@@ -37,28 +47,14 @@ const w = d.wa;
         >
           <div class="field">
             <label for="f-in">{b.inLabel}</label>
-            <input
-              id="f-in"
-              name="datang"
-              type="text"
-              autocomplete="off"
-              required
-              aria-describedby="f-in-err"
-            />
+            <input id="f-in" name="datang" type="date" required aria-describedby="f-in-err" />
             <p class="field__error" id="f-in-err" hidden>
               {b.inErr}
             </p>
           </div>
           <div class="field">
             <label for="f-out">{b.outLabel}</label>
-            <input
-              id="f-out"
-              name="pulang"
-              type="text"
-              autocomplete="off"
-              required
-              aria-describedby="f-out-err"
-            />
+            <input id="f-out" name="pulang" type="date" required aria-describedby="f-out-err" />
             <p class="field__error" id="f-out-err" hidden>
               {b.outErr}
             </p>
@@ -66,7 +62,7 @@ const w = d.wa;
           <div class="field">
             <label for="f-room">{b.roomLabel}</label>
             <select id="f-room" name="kamar">
-              {d.rooms.map((r) => (
+              {rooms.map((r) => (
                 <option>{r.name}</option>
               ))}
             </select>
@@ -76,8 +72,10 @@ const w = d.wa;
             <input
               id="f-guests"
               name="tamu"
-              type="text"
-              inputmode="numeric"
+              type="number"
+              min="1"
+              max="6"
+              value="2"
               autocomplete="off"
               required
               aria-describedby="f-guests-err"
@@ -86,7 +84,7 @@ const w = d.wa;
               {b.guestsErr}
             </p>
           </div>
-          <div class="field">
+          <div class="field tb-book__wide">
             <label for="f-name">{b.nameLabel}</label>
             <input
               id="f-name"
@@ -100,15 +98,14 @@ const w = d.wa;
               {b.nameErr}
             </p>
           </div>
-          <div class="btn-row">
+          <div class="btn-row tb-book__wide">
             <button class="btn btn--primary" type="submit">
               {b.submit}
             </button>
           </div>
-          <p class="form__status" role="status" data-form-status></p>
-          <p class="t-small muted">{b.note}</p>
+          <p class="form__status tb-book__wide" role="status" data-form-status></p>
         </form>
-        <script is:inline define:vars={{ wa: hotel.whatsapp, w }}>
+        <script is:inline define:vars={{ wa: hotel.whatsapp, w, info, lang }}>
           (() => {
             const form = document.querySelector('#form form');
             const q = new URLSearchParams(location.search);
@@ -116,6 +113,23 @@ const w = d.wa;
               const v = q.get(k);
               if (v && form.elements[k]) form.elements[k].value = v;
             }
+            const $ = (k) => document.querySelector(`[data-sum-${k}]`);
+            const show = () => {
+              const r = info.find((x) => x.name === form.elements.kamar.value) ?? info[0];
+              $('img').src = r.img;
+              $('img').alt = r.alt;
+              for (const k of ['name', 'line', 'guests', 'bed', 'price']) $(k).textContent = r[k];
+            };
+            form.elements.kamar.addEventListener('change', show);
+            document.addEventListener('DOMContentLoaded', show);
+            const day = (v) =>
+              v
+                ? new Date(v + 'T00:00').toLocaleDateString(lang === 'id' ? 'id-ID' : 'en-GB', {
+                    day: 'numeric',
+                    month: 'long',
+                    year: 'numeric',
+                  })
+                : '';
             // runs before the kit's own form handler: a complete form goes to WhatsApp,
             // an incomplete one is left to the kit, which shows the field errors
             document.addEventListener(
@@ -130,8 +144,8 @@ const w = d.wa;
                   '',
                   `${w.name}: ${f.nama.value}`,
                   `${w.room}: ${f.kamar.value}`,
-                  `${w.in}: ${f.datang.value}`,
-                  `${w.out}: ${f.pulang.value}`,
+                  `${w.in}: ${day(f.datang.value)}`,
+                  `${w.out}: ${day(f.pulang.value)}`,
                   `${w.guests}: ${f.tamu.value}`,
                 ].join('\n');
                 window.location.href = `https://wa.me/${wa}?text=${encodeURIComponent(text)}`;
@@ -140,16 +154,34 @@ const w = d.wa;
             );
           })();
         </script>
-        <figure class="pl-photo pl-photo--end span-6 start-7" style="--pl-r: 1.3333">
-          <img
-            src="/assets/img/hd/lampu-kamar-1600.webp"
-            width="1600"
-            height="1067"
-            alt={b.photoAlt}
-            data-source="client"
-            data-subject="room"
-          />
-        </figure>
+        <aside class="tb-book__sum" aria-live="polite">
+          <figure>
+            <img data-sum-img src={first.img} alt={first.alt} />
+          </figure>
+          <div class="tb-book__sumbody">
+            <h2 data-sum-name>{first.name}</h2>
+            <p data-sum-line class="tb-tile__line">
+              {first.line}
+            </p>
+            <ul class="tb-chips">
+              <li data-sum-guests>{first.guests}</li>
+              <li data-sum-bed>{first.bed}</li>
+            </ul>
+            <p class="tb-book__price">
+              {d.from} <strong data-sum-price>{first.price}</strong> {d.perNight}
+            </p>
+            <dl class="tb-kv">
+              <div>
+                <dt>Check-in</dt>
+                <dd>{d.checkIn}</dd>
+              </div>
+              <div>
+                <dt>Check-out</dt>
+                <dd>{d.checkOut}</dd>
+              </div>
+            </dl>
+          </div>
+        </aside>
       </div>
     </div>
   </section>
