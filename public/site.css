@@ -490,3 +490,69 @@ main address {
     padding: 4px 10px;
   }
 }
+
+/* ---- about: the name as a dictionary entry ---- */
+.tb-define {
+  align-items: center;
+}
+.tb-define__tag {
+  margin: 0;
+  font-size: 15px !important;
+  color: var(--muted);
+}
+.tb-define__word h2 {
+  margin: 6px 0 0;
+  font: 300 clamp(72px, 9vw, 132px) / 0.95 var(--font-display);
+  letter-spacing: -0.03em;
+  font-style: italic;
+  color: var(--p-accent);
+}
+.tb-define__mean {
+  margin: 14px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid color-mix(in oklab, var(--ink) 14%, transparent);
+  font-size: 20px !important;
+  color: var(--ink);
+}
+.tb-define__body > p {
+  margin: 0;
+  font-size: 20px !important;
+  line-height: 1.6;
+  color: var(--ink);
+  max-width: 34ch;
+}
+.tb-define__stats {
+  list-style: none;
+  margin: 32px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.tb-define__stats li {
+  display: grid;
+  gap: 4px;
+  padding-top: 14px;
+  border-top: 1px solid color-mix(in oklab, var(--ink) 14%, transparent);
+}
+.tb-define__stats strong {
+  font: 400 30px/1.1 var(--font-display);
+  color: var(--p-accent);
+}
+.tb-define__stats span {
+  font-size: 15px !important;
+  color: var(--muted);
+}
+@media (max-width: 1023px) {
+  .tb-define__body {
+    margin-top: 32px;
+  }
+}
+.rows .rows__name small {
+  display: block;
+  margin-top: 4px;
+  font-size: 16px !important;
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--muted);
+}
