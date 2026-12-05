@@ -12,12 +12,17 @@ const a = t(lang).about;
 
 <SiteLayout lang={lang} title={a.title} description={a.description} closeTitle={a.close}>
   <HeroPlace
+    slides={[
+      { img: '/assets/img/asli/courtyard-2400.webp' },
+      { img: '/assets/img/hd/lobi-2400.webp' },
+      { img: '/assets/img/asli/ruang-makan-atas-1999.webp' },
+    ]}
     title={a.h1}
     lead={a.lead}
-    img="/assets/img/hd/lobi-1600.webp"
-    srcset="/assets/img/hd/lobi-1600.webp 1600w, /assets/img/hd/lobi-2400.webp 2400w"
-    w={2400}
-    h={1600}
+    img="/assets/img/asli/kafe-1200.webp"
+    srcset="/assets/img/asli/kafe-1200.webp 1200w, /assets/img/asli/kafe-1920.webp 1920w"
+    w={1920}
+    h={1080}
     pos="50% 60%"
     alt={a.heroAlt}
   />
@@ -65,10 +70,10 @@ const a = t(lang).about;
         </ul>
         <figure class="pl-photo pl-photo--end span-6 start-7" style="--pl-r: 1.3333">
           <img
-            src="/assets/img/hd/sarapan-1600.webp"
+            src="/assets/img/asli/courtyard-1600.webp"
             width="1600"
-            height="1067"
-            alt={a.breakfastAlt}
+            height="1068"
+            alt={a.valuesAlt}
             loading="lazy"
             decoding="async"
             data-source="client"

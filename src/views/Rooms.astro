@@ -1,6 +1,7 @@
 ---
 import HeroPlace from '@/components/HeroPlace.astro';
 import RoomTiles from '@/components/RoomTiles.astro';
+import { hotel } from '@/config/hotel';
 import { type Lang, routes, t } from '@/i18n/ui';
 import SiteLayout from '@/layouts/SiteLayout.astro';
 
@@ -11,10 +12,17 @@ const { lang } = Astro.props;
 const d = t(lang);
 const r = d.roomsPage;
 const book = { label: d.book, href: routes.book[lang] };
+const bookHref = (_slug: string, name: string) => `${book.href}?kamar=${encodeURIComponent(name)}`;
+const wa = `https://wa.me/${hotel.whatsapp}?text=${encodeURIComponent(d.wa.hello)}`;
 ---
 
 <SiteLayout lang={lang} title={r.title} description={r.description} closeTitle={r.close}>
   <HeroPlace
+    slides={[
+      { img: '/assets/img/hd/hero-kamar-kayu-2400.webp', pos: '50% 55%' },
+      { img: '/assets/img/hd/kamar-suite-1600.webp' },
+      { img: '/assets/img/asli/deluxe-1024.webp' },
+    ]}
     title={r.h1}
     lead={r.lead}
     img="/assets/img/hd/kamar-putih-1600.webp"
@@ -28,59 +36,41 @@ const book = { label: d.book, href: routes.book[lang] };
 
   <section class="section" id="tipe" aria-labelledby="tipe-h">
     <div class="wrap">
-      <div class="section-head section-head--row">
-        <div>
-          <h2 id="tipe-h">{r.typesH}</h2>
-          <p>{r.typesP}</p>
-        </div>
+      <div class="section-head">
+        <h2 id="tipe-h">{r.typesH}</h2>
+        <p>{r.typesP}</p>
       </div>
-      <RoomTiles lang={lang} href={book.href} more={r.bookThis} />
+      <RoomTiles lang={lang} href={bookHref} more={r.bookThis} />
     </div>
   </section>
 
-  <section class="section" id="fasilitas" aria-labelledby="fasilitas-h">
+  <section class="section" id="di-kamar" aria-labelledby="di-kamar-h">
     <div class="wrap">
-      <div class="section-head section-head--row">
-        <div>
-          <h2 id="fasilitas-h">{r.amenH}</h2>
-          <p>{r.amenP}</p>
+      <div class="grid grid--top">
+        <div class="span-5 stack-4">
+          <h2 id="di-kamar-h">{r.amenH}</h2>
+          <p class="t-lead">{r.amenP}</p>
+          <div class="tb-groups">
+            {r.groups.map((g) => (
+              <div>
+                <h3>{g.label}</h3>
+                <ul class="tb-chips">
+                  {g.items.map((item) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div class="tb-help span-6 start-7">
+          <h2>{r.helpH}</h2>
+          <p>{r.helpP}</p>
+          <a class="tb-btn tb-btn--solid" href={wa} target="_blank" rel="noopener">
+            {r.helpBtn}
+          </a>
         </div>
       </div>
-      <div class="grid grid--top">
-        {r.groups.map((g) => (
-          <div class="span-3">
-            <p class="t-label">{g.label}</p>
-            <ul class="rows">
-              {g.items.map((item) => (
-                <li>
-                  <span class="rows__name">{item}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
-        <figure class="pl-photo pl-photo--end span-6 start-7" style="--pl-r: 1.3333">
-          <img
-            src="/assets/img/hd/diffuser-1200.webp"
-            width="1200"
-            height="1600"
-            style="--pos: 50% 60%"
-            alt={r.diffuserAlt}
-            loading="lazy"
-            decoding="async"
-            data-source="client"
-            data-subject="room"
-          />
-        </figure>
-      </div>
-      <ul class="visit__rows fasilitas__rows">
-        {r.rows.map((row) => (
-          <li>
-            <span>{row.k}</span>
-            <span>{row.v}</span>
-          </li>
-        ))}
-      </ul>
     </div>
   </section>
 </SiteLayout>

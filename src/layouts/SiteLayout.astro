@@ -21,11 +21,8 @@ const d = t(lang);
 const closeTitle = Astro.props.closeTitle ?? d.foot.title;
 const closeLine = Astro.props.closeLine ?? d.foot.line;
 const book = { label: d.book, href: routes.book[lang] };
-const nav = [
-  { label: d.nav.rooms, href: routes.rooms[lang] },
-  { label: d.nav.about, href: routes.about[lang] },
-  { label: d.nav.location, href: `${routes.home[lang] === '/' ? '' : routes.home[lang]}/#lokasi` },
-];
+const nav = d.navOrder.map((k) => ({ label: d.nav[k], href: routes[k][lang] }));
+const footNav = d.footOrder.map((k) => ({ label: d.nav[k], href: routes[k][lang] }));
 const other = switchPath(Astro.url.pathname);
 const site = Astro.site ?? new URL('https://tebera.example.com');
 const idPath = lang === 'id' ? Astro.url.pathname : other;
@@ -211,7 +208,7 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
               <li>
                 <a href={routes.home[lang]}>{d.nav.home}</a>
               </li>
-              {nav.map((item) => (
+              {footNav.map((item) => (
                 <li>
                   <a href={item.href}>{item.label}</a>
                 </li>
@@ -225,8 +222,7 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
             <h3>{d.foot.address}</h3>
             <address>
               <a href={hotel.map} target="_blank" rel="noopener">
-                {hotel.street},<br />
-                {hotel.district}, {hotel.city}
+                {hotel.addressFull}
               </a>
             </address>
             <p>
