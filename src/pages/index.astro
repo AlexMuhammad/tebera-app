@@ -20,6 +20,13 @@ import SiteLayout from '@/layouts/SiteLayout.astro';
     pos="50% 55%"
     alt="Kamar dengan ranjang kayu rendah, bantal hijau dan jendela besar ke taman tropis"
     action={book}
+    secondary={{ label: 'Lihat kamar', href: '/kamar' }}
+    facts={[
+      { value: '8,7/10', label: 'Traveloka, 2.913 ulasan' },
+      { value: '18 kamar', label: 'Di 3 lantai, ada taman' },
+      { value: '1,1 km', label: 'Ke Gedung Sate' },
+      { value: 'Rp426rb', label: 'Harga mulai per malam' },
+    ]}
   />
 
   <section class="section" id="lokasi" data-place="visit" aria-labelledby="lokasi-h">
@@ -84,7 +91,9 @@ import SiteLayout from '@/layouts/SiteLayout.astro';
       <div class="section-head section-head--row">
         <div>
           <h2 id="kamar-h">Pilih kamar yang pas</h2>
-          <p>Mulai Rp426.000 per malam, harga mengikuti tanggal menginap.</p>
+          <p class="tb-price">
+            <strong>Mulai Rp426.000</strong> per malam, harga mengikuti tanggal menginap.
+          </p>
         </div>
         <a class="link" href="/kamar">
           Lihat semua kamar

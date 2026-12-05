@@ -10,9 +10,23 @@ interface Props {
   alt: string;
   pos?: string;
   action?: { label: string; href: string };
+  secondary?: { label: string; href: string };
+  facts?: readonly { value: string; label: string }[];
 }
 
-const { title, lead, img, srcset, w, h, alt, pos = '50% 50%', action } = Astro.props;
+const {
+  title,
+  lead,
+  img,
+  srcset,
+  w,
+  h,
+  alt,
+  pos = '50% 50%',
+  action,
+  secondary,
+  facts,
+} = Astro.props;
 ---
 
 <section class="hero hero--place" data-enter aria-labelledby="hero-h">
@@ -44,9 +58,24 @@ const { title, lead, img, srcset, w, h, alt, pos = '50% 50%', action } = Astro.p
                 <path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5" />
               </svg>
             </a>
+            {secondary && (
+              <a class="btn btn--secondary" href={secondary.href}>
+                {secondary.label}
+              </a>
+            )}
           </div>
         )}
       </div>
+      {facts && (
+        <ul class="hero-facts">
+          {facts.map((f) => (
+            <li>
+              <strong>{f.value}</strong>
+              <span>{f.label}</span>
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   </div>
 </section>
