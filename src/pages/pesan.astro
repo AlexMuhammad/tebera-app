@@ -1,0 +1,130 @@
+---
+import { book, hotel } from '@/config/hotel';
+import SiteLayout from '@/layouts/SiteLayout.astro';
+---
+
+<SiteLayout
+  title="Pesan kamar di Tibera Hotel, Bandung"
+  description="Kirim tanggal datang, tanggal pulang dan jumlah tamu untuk memesan kamar di Tibera Taman Cibeunying."
+  closeTitle="Sampai jumpa di Bandung Wetan"
+>
+  <section class="section" id="form" aria-labelledby="form-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h1 id="form-h">Pesan kamar di Tibera</h1>
+        <p>Tulis tanggal dan jumlah tamu, kami konfirmasi lewat email.</p>
+      </div>
+      <div class="grid grid--top">
+        <form
+          class="form span-6"
+          action={`mailto:${hotel.bookingEmail}`}
+          method="post"
+          enctype="text/plain"
+          data-endpoint=""
+          data-sent="Permintaan pesan kamar sudah terkirim. Kami balas lewat email."
+          novalidate
+        >
+          <div class="field">
+            <label for="f-in">Tanggal datang</label>
+            <input
+              id="f-in"
+              name="datang"
+              type="text"
+              autocomplete="off"
+              required
+              aria-describedby="f-in-err"
+            />
+            <p class="field__error" id="f-in-err" hidden>
+              Tulis tanggal kamu datang.
+            </p>
+          </div>
+          <div class="field">
+            <label for="f-out">Tanggal pulang</label>
+            <input
+              id="f-out"
+              name="pulang"
+              type="text"
+              autocomplete="off"
+              required
+              aria-describedby="f-out-err"
+            />
+            <p class="field__error" id="f-out-err" hidden>
+              Tulis tanggal kamu check-out.
+            </p>
+          </div>
+          <div class="field">
+            <label for="f-room">Tipe kamar</label>
+            <select id="f-room" name="kamar">
+              <option>Deluxe Garden</option>
+              <option>Deluxe Twin atau Double</option>
+              <option>Suite King</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-guests">Jumlah tamu</label>
+            <input
+              id="f-guests"
+              name="tamu"
+              type="text"
+              inputmode="numeric"
+              autocomplete="off"
+              required
+              aria-describedby="f-guests-err"
+            />
+            <p class="field__error" id="f-guests-err" hidden>
+              Tulis jumlah tamu dalam angka.
+            </p>
+          </div>
+          <div class="field">
+            <label for="f-name">Nama</label>
+            <input
+              id="f-name"
+              name="nama"
+              type="text"
+              autocomplete="name"
+              required
+              aria-describedby="f-name-err"
+            />
+            <p class="field__error" id="f-name-err" hidden>
+              Tulis nama pemesan.
+            </p>
+          </div>
+          <div class="field">
+            <label for="f-email">Email</label>
+            <input
+              id="f-email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              inputmode="email"
+              required
+              aria-describedby="f-email-err"
+            />
+            <p class="field__error" id="f-email-err" hidden>
+              Tulis alamat email dengan tanda @.
+            </p>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn--primary" type="submit">
+              {book.label}
+            </button>
+          </div>
+          <p class="form__status" role="status" data-form-status></p>
+          <p class="t-small muted">
+            Check-in {hotel.checkIn.toLowerCase()}, check-out {hotel.checkOut.toLowerCase()}.
+          </p>
+        </form>
+        <figure class="pl-photo pl-photo--end span-6 start-7" style="--pl-r: 1.3333">
+          <img
+            src="/assets/img/tibera/kamar-twin-1325.webp"
+            width="1325"
+            height="884"
+            alt="Kamar twin Tibera dengan dinding hijau tua, dua ranjang putih dan lampu dinding"
+            data-source="client"
+            data-subject="room"
+          />
+        </figure>
+      </div>
+    </div>
+  </section>
+</SiteLayout>
