@@ -745,3 +745,11 @@ main > section.tb-hero {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
+/* one button shape across version A: the square 2px block, like the nav button */
+.tb-btn,
+.tb-foot__btn {
+  border-radius: var(--r-btn, 2px);
+}
+.tb-chips li {
+  border-radius: 2px;
+}
