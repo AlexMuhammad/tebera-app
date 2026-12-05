@@ -1,0 +1,42 @@
+---
+import PageIntro from '@/components/PageIntro.astro';
+import { type Lang, routes, t } from '@/i18n/ui';
+import SiteLayout from '@/layouts/SiteLayout.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const d = t(lang);
+const o = d.offers;
+---
+
+<SiteLayout lang={lang} title={o.title} description={o.description} closeTitle={o.close}>
+  <PageIntro title={o.h1} lead={o.lead} />
+  <section class="section tb-tight" id="promo" aria-labelledby="promo-h">
+    <div class="wrap">
+      <article class="tb-offer">
+        <figure>
+          <img
+            src="/assets/img/asli/kafe-1200.webp"
+            width="1200"
+            height="675"
+            alt={o.photoAlt}
+            loading="lazy"
+            decoding="async"
+            data-source="client"
+            data-subject="place"
+          />
+        </figure>
+        <div class="tb-offer__body">
+          <p class="tb-offer__badge">{o.badge}</p>
+          <h2 id="promo-h">{o.name}</h2>
+          <p>{o.text}</p>
+          <a class="tb-btn tb-btn--solid" href={routes.book[lang]}>
+            {o.cta}
+          </a>
+        </div>
+      </article>
+    </div>
+  </section>
+</SiteLayout>

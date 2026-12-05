@@ -1,0 +1,75 @@
+---
+import PageIntro from '@/components/PageIntro.astro';
+import { hotel } from '@/config/hotel';
+import { type Lang, t } from '@/i18n/ui';
+import SiteLayout from '@/layouts/SiteLayout.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const d = t(lang);
+const l = d.location;
+const wa = `https://wa.me/${hotel.whatsapp}?text=${encodeURIComponent(d.wa.hello)}`;
+const phone = '+62 818-0925-7386';
+---
+
+<SiteLayout lang={lang} title={l.title} description={l.description} closeTitle={l.close}>
+  <PageIntro title={l.h1} lead={l.lead} />
+  <section class="section tb-tight" id="kontak" data-place="visit" aria-label={l.h1}>
+    <div class="wrap">
+      <div class="tb-map">
+        <iframe
+          src={hotel.mapEmbed}
+          title={l.mapTitle}
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+      </div>
+      <div class="tb-info">
+        <div>
+          <h2>{l.addressH}</h2>
+          <address>{hotel.addressFull}</address>
+          <a class="tb-btn tb-btn--solid" href={hotel.map} target="_blank" rel="noopener">
+            {d.directions}
+          </a>
+        </div>
+        <div>
+          <h2>{l.contactH}</h2>
+          <p class="tb-phone">{phone}</p>
+          <a class="tb-btn tb-btn--line" href={wa} target="_blank" rel="noopener">
+            {l.waLine}
+          </a>
+        </div>
+        <div>
+          <h2>{l.hoursH}</h2>
+          <dl class="tb-kv">
+            <div>
+              <dt>Check-in</dt>
+              <dd>{d.checkIn}</dd>
+            </div>
+            <div>
+              <dt>Check-out</dt>
+              <dd>{d.checkOut}</dd>
+            </div>
+            <div>
+              <dt>{d.reception}</dt>
+              <dd>{d.allDay}</dd>
+            </div>
+          </dl>
+        </div>
+        <div>
+          <h2>{l.nearbyH}</h2>
+          <dl class="tb-kv">
+            {d.home.nearby.map((n) => (
+              <div>
+                <dt>{n.place}</dt>
+                <dd>{n.km}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+</SiteLayout>

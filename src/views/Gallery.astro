@@ -1,0 +1,37 @@
+---
+import PageIntro from '@/components/PageIntro.astro';
+import { type Lang, t } from '@/i18n/ui';
+import SiteLayout from '@/layouts/SiteLayout.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const g = t(lang).gallery;
+---
+
+<SiteLayout lang={lang} title={g.title} description={g.description} closeTitle={g.close}>
+  <PageIntro title={g.h1} lead={g.lead} />
+  <section class="section tb-tight" id="foto" aria-label={g.h1}>
+    <div class="wrap">
+      <ul class="tb-gallery">
+        {g.items.map((p) => (
+          <li>
+            <a href={p.img} target="_blank" rel="noopener">
+              <img
+                src={p.img}
+                width={p.w}
+                height={p.h}
+                alt={p.alt}
+                loading="lazy"
+                decoding="async"
+                data-source="client"
+                data-subject="place"
+              />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</SiteLayout>

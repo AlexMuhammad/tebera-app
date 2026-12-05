@@ -1,0 +1,88 @@
+---
+import HeroPlace from '@/components/HeroPlace.astro';
+import { type Lang, routes, t } from '@/i18n/ui';
+import SiteLayout from '@/layouts/SiteLayout.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const d = t(lang);
+const f = d.facilities;
+---
+
+<SiteLayout lang={lang} title={f.title} description={f.description} closeTitle={f.close}>
+  <HeroPlace
+    slides={[
+      { img: '/assets/img/asli/kafe-1920.webp' },
+      { img: '/assets/img/hd/lobi-2400.webp' },
+      { img: '/assets/img/asli/courtyard-2400.webp' },
+    ]}
+    title={f.h1}
+    lead={f.lead}
+    img="/assets/img/asli/ruang-makan-atas-1200.webp"
+    srcset="/assets/img/asli/ruang-makan-atas-1200.webp 1200w, /assets/img/asli/ruang-makan-atas-1999.webp 1999w"
+    w={1999}
+    h={1332}
+    pos="50% 50%"
+    alt={f.heroAlt}
+    action={{ label: d.book, href: routes.book[lang] }}
+  />
+
+  <section class="section" id="ruang" aria-labelledby="ruang-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="ruang-h">{f.spacesH}</h2>
+      </div>
+      <ul class="tb-spaces">
+        {d.spaces.map((s) => (
+          <li>
+            <figure>
+              <img
+                src={s.img}
+                width={s.w}
+                height={s.h}
+                alt={s.name}
+                loading="lazy"
+                decoding="async"
+                data-source="client"
+                data-subject="place"
+              />
+            </figure>
+            <h3>{s.name}</h3>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="layanan" aria-labelledby="layanan-h">
+    <div class="wrap">
+      <article class="tb-visit">
+        <figure>
+          <img
+            src="/assets/img/asli/kafe-1200.webp"
+            width="1200"
+            height="675"
+            alt={d.offers.photoAlt}
+            loading="lazy"
+            decoding="async"
+            data-source="client"
+            data-subject="place"
+          />
+        </figure>
+        <div class="tb-visit__body">
+          <h2 id="layanan-h">{f.listH}</h2>
+          <dl class="tb-svc">
+            {f.rows.map((row) => (
+              <div>
+                <dt>{row.k}</dt>
+                <dd>{row.v}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </article>
+    </div>
+  </section>
+</SiteLayout>
