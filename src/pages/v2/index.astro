@@ -58,7 +58,7 @@ const faqs = [
   },
   {
     q: 'Bagaimana cara memesan kamar?',
-    a: 'Isi tanggal dan jumlah tamu di halaman pesan. Tim kami membalas lewat email untuk konfirmasi kamar dan pembayaran.',
+    a: 'Isi tanggal dan jumlah tamu di halaman pesan. Pesanmu terkirim lewat WhatsApp, lalu tim kami membalas untuk konfirmasi kamar dan pembayaran.',
   },
   {
     q: 'Seberapa jauh dari pusat kota?',
@@ -320,7 +320,7 @@ const faqs = [
             </li>
           ))}
         </ul>
-        <a href={hotel.map} class="btn-primary self-start">
+        <a href={hotel.map} target="_blank" rel="noopener" class="btn-primary self-start">
           Petunjuk arah <Icon name="arrow" class="size-4" />
         </a>
       </div>
@@ -331,7 +331,7 @@ const faqs = [
       >
         <iframe
           title="Peta lokasi Tibera Hotel di Taman Cibeunying"
-          src="https://www.openstreetmap.org/export/embed.html?bbox=107.6150%2C-6.9100%2C107.6330%2C-6.8960&layer=mapnik&marker=-6.9030%2C107.6240"
+          src={hotel.mapEmbed}
           class="size-full min-h-[360px] border-0"
           loading="lazy"
         ></iframe>

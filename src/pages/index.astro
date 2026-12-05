@@ -33,7 +33,7 @@ const nearby = [
 <SiteLayout
   title="Tibera Hotel: hotel bernuansa Bali di Taman Cibeunying, Bandung"
   description="Hotel 18 kamar bernuansa Bali di Bandung Wetan, 1,1 km dari Gedung Sate. Kamar mulai Rp426.000 per malam."
-  closeLine="Pesan langsung ke hotel. Tim kami membalas lewat email untuk konfirmasi kamar."
+  closeLine="Pesan langsung ke hotel. Tim kami membalas lewat WhatsApp untuk konfirmasi kamar."
   moments={['picture-develops']}
 >
   <HeroPlace
@@ -113,8 +113,10 @@ const nearby = [
       <div class="grid grid--top">
         <div class="visit visit--card span-6">
           <address class="visit__address">
-            {hotel.street},<br />
-            {hotel.district}, {hotel.city}
+            <a class="tb-addr" href={hotel.map} target="_blank" rel="noopener">
+              {hotel.street},<br />
+              {hotel.district}, {hotel.city}
+            </a>
           </address>
           <ul class="tb-near">
             {nearby.map((n) => (
@@ -124,7 +126,7 @@ const nearby = [
               </li>
             ))}
           </ul>
-          <a class="link" href={hotel.map}>
+          <a class="link" href={hotel.map} target="_blank" rel="noopener">
             Petunjuk arah
           </a>
         </div>

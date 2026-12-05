@@ -41,12 +41,19 @@ const year = new Date().getFullYear();
       </div>
       <div class="md:col-span-3">
         <h3 class="font-sans text-sm font-medium text-white/60">Alamat</h3>
-        <p class="mt-4 leading-relaxed">
-          {hotel.street},<br />
-          {hotel.district}, {hotel.city}
-        </p>
         <a
           href={hotel.map}
+          target="_blank"
+          rel="noopener"
+          class="mt-4 block leading-relaxed hover:underline"
+        >
+          {hotel.street},<br />
+          {hotel.district}, {hotel.city}
+        </a>
+        <a
+          href={hotel.map}
+          target="_blank"
+          rel="noopener"
           class="mt-3 inline-flex items-center gap-2 text-sm text-mauve hover:underline"
         >
           <Icon name="pin" class="size-4" /> Petunjuk arah

@@ -156,11 +156,15 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
           <div>
             <h3>Alamat</h3>
             <address>
-              {hotel.street},<br />
-              {hotel.district}, {hotel.city}
+              <a href={hotel.map} target="_blank" rel="noopener">
+                {hotel.street},<br />
+                {hotel.district}, {hotel.city}
+              </a>
             </address>
             <p>
-              <a href={hotel.map}>Petunjuk arah</a>
+              <a href={hotel.map} target="_blank" rel="noopener">
+                Petunjuk arah
+              </a>
             </p>
           </div>
           <div>
@@ -185,7 +189,7 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
     </footer>
 
     <nav class="actionbar" aria-label="Aksi cepat">
-      <a class="btn btn--secondary" href={hotel.map}>
+      <a class="btn btn--secondary" href={hotel.map} target="_blank" rel="noopener">
         Petunjuk arah
       </a>
       <a class="btn btn--primary" href={book.href}>

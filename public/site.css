@@ -735,3 +735,13 @@ main > section.tb-hero {
 .tb-foot__cols {
   padding-bottom: 44px;
 }
+.tb-addr,
+.tb-foot__cols address a {
+  color: inherit;
+  text-decoration: none;
+}
+.tb-addr:hover,
+.tb-foot__cols address a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
