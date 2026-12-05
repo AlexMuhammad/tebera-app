@@ -14,17 +14,18 @@ import SiteLayout from '@/layouts/SiteLayout.astro';
       <div class="section-head">
         <h1 id="form-h">Atur tanggal menginapmu</h1>
         <p>
-          Isi data di bawah. Tim kami membalas lewat email untuk konfirmasi kamar dan pembayaran.
+          Isi data di bawah, lalu kirim lewat WhatsApp. Tim kami membalas untuk konfirmasi kamar dan
+          pembayaran.
         </p>
       </div>
       <div class="grid grid--top">
         <form
           class="form span-6"
-          action={`mailto:${hotel.bookingEmail}`}
+          action={`https://wa.me/${hotel.whatsapp}`}
           method="post"
           enctype="text/plain"
           data-endpoint=""
-          data-sent="Permintaan pesan kamar sudah terkirim. Kami balas lewat email."
+          data-sent="WhatsApp sudah terbuka. Tekan kirim untuk mengirim pesananmu."
           novalidate
         >
           <div class="field">
@@ -92,24 +93,9 @@ import SiteLayout from '@/layouts/SiteLayout.astro';
               Tulis nama pemesan.
             </p>
           </div>
-          <div class="field">
-            <label for="f-email">Email</label>
-            <input
-              id="f-email"
-              name="email"
-              type="email"
-              autocomplete="email"
-              inputmode="email"
-              required
-              aria-describedby="f-email-err"
-            />
-            <p class="field__error" id="f-email-err" hidden>
-              Tulis alamat email dengan tanda @.
-            </p>
-          </div>
           <div class="btn-row">
             <button class="btn btn--primary" type="submit">
-              {book.label}
+              Lanjut ke WhatsApp
             </button>
           </div>
           <p class="form__status" role="status" data-form-status></p>
@@ -117,6 +103,38 @@ import SiteLayout from '@/layouts/SiteLayout.astro';
             Check-in {hotel.checkIn.toLowerCase()}, check-out {hotel.checkOut.toLowerCase()}.
           </p>
         </form>
+        <script is:inline define:vars={{ wa: hotel.whatsapp }}>
+          (() => {
+            const form = document.querySelector('#form form');
+            const q = new URLSearchParams(location.search);
+            for (const k of ['datang', 'pulang', 'kamar', 'tamu']) {
+              const v = q.get(k);
+              if (v && form.elements[k]) form.elements[k].value = v;
+            }
+            // runs before the kit's own form handler: a complete form goes to WhatsApp,
+            // an incomplete one is left to the kit, which shows the field errors
+            document.addEventListener(
+              'submit',
+              (e) => {
+                if (e.target !== form || !form.checkValidity()) return;
+                e.preventDefault();
+                e.stopImmediatePropagation();
+                const f = form.elements;
+                const text = [
+                  'Halo Tibera, saya mau pesan kamar.',
+                  '',
+                  `Nama: ${f.nama.value}`,
+                  `Kamar: ${f.kamar.value}`,
+                  `Check-in: ${f.datang.value}`,
+                  `Check-out: ${f.pulang.value}`,
+                  `Jumlah tamu: ${f.tamu.value}`,
+                ].join('\n');
+                window.location.href = `https://wa.me/${wa}?text=${encodeURIComponent(text)}`;
+              },
+              true,
+            );
+          })();
+        </script>
         <figure class="pl-photo pl-photo--end span-6 start-7" style="--pl-r: 1.3333">
           <img
             src="/assets/img/hd/lampu-kamar-1600.webp"

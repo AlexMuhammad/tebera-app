@@ -11,7 +11,7 @@ const field =
 
 <V2Layout
   title="Pesan kamar di Tibera Hotel, Bandung (versi B)"
-  description="Kirim tanggal menginap, tipe kamar dan jumlah tamu. Tim Tibera membalas lewat email."
+  description="Kirim tanggal menginap, tipe kamar dan jumlah tamu. Tim Tibera membalas lewat WhatsApp."
 >
   <div class="p-3 md:p-5">
     <div class="rounded-[28px] bg-ink">
@@ -25,7 +25,8 @@ const field =
         <p class="eyebrow">Pesan kamar</p>
         <h1 class="mt-2 text-3xl md:text-5xl">Atur tanggal menginapmu</h1>
         <p class="mt-3 text-lg text-ink/75">
-          Isi data di bawah. Tim kami membalas lewat email untuk konfirmasi kamar dan pembayaran.
+          Isi data di bawah, lalu kirim lewat WhatsApp. Tim kami membalas untuk konfirmasi kamar dan
+          pembayaran.
         </p>
 
         <form id="pesan" class="mt-8 grid gap-5 sm:grid-cols-2" novalidate>
@@ -59,10 +60,6 @@ const field =
             <span class="text-sm font-medium">Nama lengkap</span>
             <input name="nama" type="text" autocomplete="name" required class={field} />
           </label>
-          <label class="grid gap-2">
-            <span class="text-sm font-medium">Email</span>
-            <input name="email" type="email" autocomplete="email" required class={field} />
-          </label>
           <label class="grid gap-2 sm:col-span-2">
             <span class="text-sm font-medium">Catatan (opsional)</span>
             <textarea
@@ -79,18 +76,18 @@ const field =
             </span>
           </label>
           <p data-error class="hidden text-base text-burgundy sm:col-span-2" role="alert">
-            Lengkapi tanggal, nama dan email dulu. Tanggal check-out harus setelah check-in.
+            Lengkapi tanggal dan nama dulu. Tanggal check-out harus setelah check-in.
           </p>
           <button type="submit" class="btn-primary h-14 text-base sm:col-span-2">
-            Kirim permintaan pesan <Icon name="arrow" class="size-4" />
+            Lanjut ke WhatsApp <Icon name="arrow" class="size-4" />
           </button>
         </form>
 
         <div data-done class="mt-8 hidden rounded-2xl bg-cream p-6" role="status">
-          <h2 class="text-2xl">Permintaanmu sudah siap dikirim</h2>
+          <h2 class="text-2xl">WhatsApp sudah terbuka</h2>
           <p class="mt-2 text-base text-ink/75">
-            Aplikasi email kamu terbuka dengan detail pesanan. Kirim email itu, lalu tim Tibera
-            membalas untuk konfirmasi.
+            Pesan pesananmu sudah terisi. Tekan kirim di WhatsApp, lalu tim Tibera membalas untuk
+            konfirmasi.
           </p>
         </div>
       </div>
@@ -134,7 +131,9 @@ const field =
                 </dd>
               </div>
             </dl>
-            <p class="mt-3 text-sm text-ink/60">Harga final dikonfirmasi tim hotel lewat email.</p>
+            <p class="mt-3 text-sm text-ink/60">
+              Harga final dikonfirmasi tim hotel lewat WhatsApp.
+            </p>
           </div>
         </div>
         <div class="grid gap-3 rounded-[28px] bg-mauve/70 p-6 md:p-8">
@@ -154,7 +153,7 @@ const field =
     </div>
   </section>
 
-  <script define:vars={{ rooms, email: hotel.bookingEmail, breakfast: 60000 }}>
+  <script define:vars={{ rooms, wa: hotel.whatsapp, breakfast: 60000 }}>
     const form = document.getElementById('pesan');
     const q = new URLSearchParams(location.search);
     for (const k of ['datang', 'pulang', 'kamar', 'tamu']) {
@@ -190,19 +189,21 @@ const field =
     update();
     form.addEventListener('submit', (e) => {
       e.preventDefault();
-      const ok = nightsOf() > 0 && form.nama.value.trim() && form.email.checkValidity();
+      const ok = nightsOf() > 0 && form.nama.value.trim();
       $('[data-error]').classList.toggle('hidden', !!ok);
       if (!ok) return;
       const body = [
         `Nama: ${form.nama.value}`,
-        `Email: ${form.email.value}`,
         `Kamar: ${form.kamar.value}`,
         `Tanggal: ${form.datang.value} sampai ${form.pulang.value} (${nightsOf()} malam)`,
         `Tamu: ${form.tamu.value}`,
         `Sarapan: ${form.sarapan.checked ? 'ya' : 'tidak'}`,
         `Catatan: ${form.catatan.value || '-'}`,
       ].join('\n');
-      location.href = `mailto:${email}?subject=${encodeURIComponent('Pesan kamar Tibera: ' + form.kamar.value)}&body=${encodeURIComponent(body)}`;
+      window.open(
+        `https://wa.me/${wa}?text=${encodeURIComponent('Halo Tibera, saya mau pesan kamar.\n\n' + body)}`,
+        '_blank',
+      );
       form.classList.add('hidden');
       $('[data-done]').classList.remove('hidden');
     });

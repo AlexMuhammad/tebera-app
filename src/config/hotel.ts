@@ -4,7 +4,7 @@ export const hotel = {
   street: 'Jalan Taman Cibeunying Selatan',
   district: 'Bandung Wetan',
   city: 'Bandung',
-  map: 'https://www.openstreetmap.org/search?query=Jalan%20Taman%20Cibeunying%20Selatan%20Bandung%20Wetan',
+  map: 'https://www.google.com/maps/search/?api=1&query=Tibera+Hotel+Taman+Cibeunying+Bandung',
   checkIn: 'Mulai 14.00',
   checkOut: 'Sampai 12.00',
   rooms: 18,
@@ -13,6 +13,9 @@ export const hotel = {
   extraBreakfast: 'Rp60.000',
   rating: '8,7 dari 10 di Traveloka, 2.913 ulasan',
   bookingEmail: 'halo@tibera.example',
+  mapEmbed: 'https://www.google.com/maps?q=Tibera+Hotel+Taman+Cibeunying+Bandung&output=embed',
+  // TODO: ganti dengan nomor WhatsApp asli Tibera (format 62..., tanpa + dan spasi)
+  whatsapp: '6281200000000',
 } as const;
 
 export const nav = [
