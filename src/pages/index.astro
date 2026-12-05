@@ -1,12 +1,461 @@
 ---
 import Logo from '@/components/Logo.astro';
-import BaseLayout from '@/layouts/BaseLayout.astro';
+
+const map = 'https://www.openstreetmap.org/search?query=Jalan%20Taman%20Cibeunying%20Selatan%20Bandung%20Wetan';
+const book = '#pesan';
+const year = new Date().getFullYear();
 ---
 
-<BaseLayout>
-  <main class="bg-burgundy text-soft-white grid min-h-dvh place-items-center p-6">
-    <h1 class="text-4xl">
-      <Logo />
-    </h1>
-  </main>
-</BaseLayout>
+<!doctype html>
+<html lang="id" data-type="place" data-radius="soft" data-buttons="block" data-motion>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Tibera Hotel: hotel 18 kamar di Taman Cibeunying, Bandung</title>
+    <meta
+      name="description"
+      content="Hotel kecil bergaya Bali di Bandung Wetan, dekat Gedung Sate dan Jalan Braga. Pesan kamar Deluxe Garden, Deluxe Twin atau Suite King."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Tibera Hotel di Taman Cibeunying, Bandung" />
+    <meta property="og:description" content="Hotel 18 kamar di Bandung Wetan, check-in mulai 14.00." />
+    <meta property="og:image" content="/share.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#edeae0" />
+    <!-- <link rel="canonical" href="https://[domain Tibera]/"> once the domain is known -->
+    <meta name="site-kind" content="other" />
+    <meta name="page-type" content="place" />
+    <meta name="page-kind" content="place" />
+    <link rel="stylesheet" href="/assets/system.css" />
+    <link rel="stylesheet" href="/assets/ui/cards.css" />
+    <link rel="stylesheet" href="/assets/motion/motion.css" />
+    <link rel="stylesheet" href="/assets/layout/layout.css" />
+    <link rel="stylesheet" href="/site.css" />
+    <script is:inline>
+      document.documentElement.classList.add('m-enter');
+      setTimeout(() => document.documentElement.classList.add('m-enter-done'), 700);
+    </script>
+    <script is:inline>
+      document.documentElement.classList.add('mo-js');
+      setTimeout(() => document.documentElement.classList.add('mo-safe'), 2500);
+    </script>
+    <link rel="modulepreload" href="/assets/moments/moments.js" />
+    <link rel="modulepreload" href="/assets/moments/lib.js" />
+    <link rel="modulepreload" href="/assets/moments/photo-chapters/moment.js" />
+    <link rel="modulepreload" href="/assets/moments/word-highlight/moment.js" />
+  </head>
+  <body>
+    <!-- type: place (a small hotel)
+         deal: hero place (never dealt), nav nav-split, footer footer-visit, rhythm space, buttons block,
+         mark: the client's logo, offer tall-small (built as groups beside one photograph), place strip (not used:
+         page over six screens), type moment name (close-word), rooms row
+         moments: photo-chapters (#menginap), word-highlight (#tibra) -->
+    <header class="nav nav--split">
+      <div class="wrap nav__bar">
+        <a class="skip-link" href="#top">Langsung ke isi</a>
+        <a class="nav__logo" href="#top" aria-label="Tibera Hotel, ke atas"><Logo /></a>
+        <nav class="nav__links" aria-label="Utama">
+          <div class="nav__item"><a class="nav__link" href="#lokasi">Lokasi</a></div>
+          <div class="nav__item"><a class="nav__link" href="#kamar">Kamar</a></div>
+          <div class="nav__item"><a class="nav__link" href="#tidur">Fasilitas</a></div>
+          <div class="nav__item"><a class="nav__link" href="#menginap">Menginap</a></div>
+        </nav>
+        <div class="nav__actions">
+          <a class="btn btn--primary" href={book}>Pesan kamar</a>
+        </div>
+        <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+          <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"
+            ><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg
+          >
+        </button>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero hero--place" data-enter aria-labelledby="hero-h">
+        <picture>
+          <source media="(max-width: 639px)" srcset="/assets/img/tibera/kamar-twin-phone.webp" />
+          <img
+            class="hero__bg"
+            data-phone-fill
+            src="/assets/img/tibera/kamar-twin-1325.webp"
+            srcset="/assets/img/tibera/kamar-twin-960.webp 960w, /assets/img/tibera/kamar-twin-1325.webp 1325w"
+            sizes="100vw"
+            width="1325"
+            height="884"
+            alt="Kamar twin Tibera dengan dinding hijau tua, dua ranjang putih dan lampu dinding"
+            style="--ly-pos: 50% 60%"
+            fetchpriority="high"
+            data-source="client"
+            data-subject="room"
+          />
+        </picture>
+        <div class="wrap">
+          <div class="hero-text">
+            <div class="hero__text">
+              <h1 id="hero-h">Hotel 18 kamar di Taman Cibeunying</h1>
+              <p class="hero__lead">Hotel kecil di Bandung Wetan, 1,1 km dari Gedung Sate. Check-in mulai 14.00.</p>
+              <div class="btn-row">
+                <a class="btn btn--primary" href={book}
+                  >Pesan kamar<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"
+                    ><path class="m-arrow__stem" d="M1 6h8"></path><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"
+                    ></path></svg
+                  ></a
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="lokasi" data-place="visit" aria-labelledby="lokasi-h">
+        <div class="wrap grid grid--top">
+          <div class="visit visit--card span-6">
+            <div class="visit__head"><h2 id="lokasi-h">Lokasi</h2></div>
+            <div class="visit__cols">
+              <div class="visit__col stack-4">
+                <address class="visit__address">Jalan Taman Cibeunying Selatan<br />Bandung Wetan, Bandung</address>
+                <a class="link" href={map}>Petunjuk arah</a>
+              </div>
+              <div class="visit__col">
+                <dl class="hours">
+                  <dt>Check-in</dt><dd>Mulai 14.00</dd>
+                  <dt>Check-out</dt><dd>Sampai 12.00</dd>
+                  <dt>Resepsionis</dt><dd>24 jam</dd>
+                </dl>
+              </div>
+            </div>
+            <ul class="visit__rows">
+              <li><span>Dekat</span><span>Gedung Sate 1,1 km, Jalan Braga 2 km</span></li>
+              <li><span>Ulasan tamu</span><span>8,7 dari 10 di Traveloka, 2.913 ulasan</span></li>
+            </ul>
+          </div>
+          <figure class="pl-photo pl-photo--end span-6 start-7" style="--pl-r: 1">
+            <img
+              src="/assets/img/tibera/pintu-masuk-993.webp"
+              width="993"
+              height="1489"
+              alt="Pintu masuk Tibera dengan kusen kayu dan tanaman di tangga depan"
+              loading="lazy"
+              decoding="async"
+              style="--pos: 50% 40%"
+              data-source="client"
+              data-subject="shopfront"
+            />
+          </figure>
+        </div>
+      </section>
+
+      <section class="section" id="kamar" aria-labelledby="kamar-h">
+        <div class="wrap">
+          <div class="section-head section-head--row">
+            <div>
+              <h2 id="kamar-h">Kamar dan harga</h2>
+              <p>Kamar standar Rp426.000 sampai Rp796.000 per malam, tergantung tanggal.</p>
+            </div>
+          </div>
+          <div class="grid grid--top">
+            <a class="tile span-4" href={book}>
+              <div class="tile__media">
+                <img
+                  src="/assets/img/tibera/kamar-garden-960.webp"
+                  width="960"
+                  height="640"
+                  sizes="(max-width: 639px) 100vw, 384px"
+                  alt="Kamar Deluxe Garden dengan sofa hijau di bawah jendela dan ranjang putih"
+                  loading="lazy"
+                  decoding="async"
+                  data-source="client"
+                  data-subject="room"
+                />
+              </div>
+              <div class="tile__head"><h3>Deluxe Garden</h3></div>
+              <p class="tile__facts">1 ranjang double atau 2 single, dengan balkon atau teras</p>
+              <span class="link">Pesan kamar ini</span>
+            </a>
+            <a class="tile span-4" href={book}>
+              <div class="tile__media">
+                <img
+                  src="/assets/img/tibera/kamar-double-800.webp"
+                  width="800"
+                  height="600"
+                  sizes="(max-width: 639px) 100vw, 384px"
+                  alt="Kamar double dengan dinding kayu, tirai merah tua dan ranjang besar"
+                  loading="lazy"
+                  decoding="async"
+                  data-source="client"
+                  data-subject="room"
+                />
+              </div>
+              <div class="tile__head"><h3>Deluxe Twin atau Double</h3></div>
+              <p class="tile__facts">1 ranjang double atau 2 single, meja kerja dan TV kabel</p>
+              <span class="link">Pesan kamar ini</span>
+            </a>
+            <a class="tile span-4" href={book}>
+              <div class="tile__media">
+                <img
+                  src="/assets/img/tibera/kamar-suite-960.webp"
+                  width="960"
+                  height="640"
+                  sizes="(max-width: 639px) 100vw, 384px"
+                  alt="Kamar suite dengan sandaran ranjang melengkung dan sofa abu-abu"
+                  loading="lazy"
+                  decoding="async"
+                  data-source="client"
+                  data-subject="room"
+                />
+              </div>
+              <div class="tile__head"><h3>Suite King</h3></div>
+              <p class="tile__facts">1 ranjang double, bathtub dan shower</p>
+              <span class="link">Pesan kamar ini</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="tidur" aria-labelledby="tidur-h">
+        <div class="wrap">
+          <div class="section-head section-head--row">
+            <div>
+              <h2 id="tidur-h">Aroma dan minuman sebelum tidur</h2>
+              <p>Pilihan aroma untuk diffuser kamar dan minuman hangat untuk malam hari.</p>
+            </div>
+          </div>
+          <div class="grid grid--top">
+            <div class="span-3">
+              <p class="t-label">Aroma diffuser</p>
+              <ul class="rows">
+                <li><span class="rows__name">Sereh</span></li>
+                <li><span class="rows__name">Pandan</span></li>
+                <li><span class="rows__name">Lavender</span></li>
+                <li><span class="rows__name">Vanilla</span></li>
+                <li><span class="rows__name">Chamomile</span></li>
+              </ul>
+            </div>
+            <div class="span-3">
+              <p class="t-label">Minuman</p>
+              <ul class="rows">
+                <li><span class="rows__name">Kopi Bali</span></li>
+                <li><span class="rows__name">Teh</span></li>
+                <li><span class="rows__name">Bandrek</span></li>
+                <li><span class="rows__name">Teh lavender</span></li>
+                <li><span class="rows__name">Teh chamomile</span></li>
+              </ul>
+            </div>
+            <a class="pl-photo pl-photo--end span-6 start-7" href="#menginap" aria-label="Lihat satu malam di Tibera">
+              <img
+                src="/assets/img/tibera/tidur-pagi-960.webp"
+                width="960"
+                height="640"
+                alt="Tamu tidur dengan penutup mata di ranjang putih, bunga kapas di meja samping"
+                loading="lazy"
+                decoding="async"
+                data-source="client"
+                data-subject="room"
+              />
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="menginap" data-moment="photo-chapters" aria-labelledby="menginap-h">
+        <div class="wrap mo-ph">
+          <div class="mo-ph__head">
+            <h2 id="menginap-h">Satu malam di Tibera</h2>
+            <p>Dari check-in jam 14.00 sampai check-out jam 12.00 keesokan harinya.</p>
+          </div>
+          <ol class="mo-ph__list">
+            <li class="mo-ph__ch">
+              <figure class="mo-ph__pic">
+                <img
+                  src="/assets/img/tibera/lobi-1151.webp"
+                  alt="Lobi Tibera dengan lemari kayu, sofa dan tamu yang sedang mengobrol"
+                  width="1151"
+                  height="767"
+                  data-source="client"
+                  data-subject="room"
+                />
+              </figure>
+              <h3>14.00: check-in di lobi</h3>
+              <p>Resepsionis dan keamanan 24 jam. Kopi dan teh tersedia di lobi, parkir di area hotel.</p>
+            </li>
+            <li class="mo-ph__ch">
+              <figure class="mo-ph__pic">
+                <img
+                  src="/assets/img/tibera/teras-pemandangan-800.webp"
+                  alt="Pemandangan pepohonan dan atap rumah dari jendela kamar di siang hari"
+                  width="800"
+                  height="600"
+                  data-source="client"
+                  data-subject="view"
+                />
+              </figure>
+              <h3>Sore: teras dan makan malam</h3>
+              <p>Gang Nikmat 650 m dan Rumah Makan Boemi Mitoha 500 m dari hotel, cukup jalan kaki.</p>
+            </li>
+            <li class="mo-ph__ch">
+              <figure class="mo-ph__pic">
+                <img
+                  src="/assets/img/tibera/tidur-malam-1183.webp"
+                  alt="Tamu tidur nyenyak di ranjang putih dengan lampu meja menyala redup"
+                  width="1183"
+                  height="789"
+                  data-source="client"
+                  data-subject="room"
+                />
+              </figure>
+              <h3>Malam: tidur 7 sampai 9 jam</h3>
+              <p>Target kami: kamu terlelap dalam 15 sampai 20 menit dan jarang terbangun sampai pagi.</p>
+            </li>
+            <li class="mo-ph__ch">
+              <figure class="mo-ph__pic">
+                <img
+                  src="/assets/img/tibera/ruang-makan-1266.webp"
+                  alt="Ruang makan dengan meja kayu panjang dan tamu yang sedang sarapan"
+                  width="1266"
+                  height="844"
+                  data-source="client"
+                  data-subject="room"
+                />
+              </figure>
+              <h3>Pagi: sarapan, lalu check-out</h3>
+              <p>Sarapan di restoran hotel, sarapan tambahan Rp60.000 per tamu. Check-out sampai 12.00.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="section statement" id="tibra" data-moment="word-highlight" aria-label="Arti nama Tibera">
+        <div class="wrap">
+          <p class="t-label">Arti nama Tibera</p>
+          <p class="mo-wh__text">
+            Tibera berasal dari kata Sunda tibra, yang berarti <strong>tidur pulas</strong> dan nyenyak. Kamar, aroma dan
+            sarapan kami atur supaya kamu bangun dalam keadaan segar.
+          </p>
+        </div>
+      </section>
+
+      <section class="section" id="pesan" aria-labelledby="pesan-h">
+        <div class="wrap">
+          <div class="section-head section-head--row">
+            <div>
+              <h2 id="pesan-h">Pesan kamar di Tibera</h2>
+              <p>Tulis tanggal dan jumlah tamu, kami konfirmasi lewat email.</p>
+            </div>
+          </div>
+          <div class="grid grid--top">
+            <figure class="pl-photo span-6" style="--pl-r: 1.3333">
+              <img
+                src="/assets/img/tibera/kamar-berdua-1248.webp"
+                width="1248"
+                height="832"
+                alt="Dua tamu duduk di ranjang masing-masing di kamar twin dengan lampu dinding"
+                loading="lazy"
+                decoding="async"
+                data-source="client"
+                data-subject="room"
+              />
+            </figure>
+            <form
+              class="form visit--card span-6"
+              action="mailto:halo@tibera.example"
+              method="post"
+              enctype="text/plain"
+              data-endpoint=""
+              data-sent="Permintaan pesan kamar sudah terkirim. Kami balas lewat email."
+              novalidate
+            >
+              <div class="field">
+                <label for="f-in">Tanggal datang</label>
+                <input id="f-in" name="datang" type="text" autocomplete="off" required aria-describedby="f-in-err" />
+                <p class="field__error" id="f-in-err" hidden>Tulis tanggal kamu datang.</p>
+              </div>
+              <div class="field">
+                <label for="f-out">Tanggal pulang</label>
+                <input id="f-out" name="pulang" type="text" autocomplete="off" required aria-describedby="f-out-err" />
+                <p class="field__error" id="f-out-err" hidden>Tulis tanggal kamu check-out.</p>
+              </div>
+              <div class="field">
+                <label for="f-guests">Jumlah tamu</label>
+                <input
+                  id="f-guests"
+                  name="tamu"
+                  type="text"
+                  inputmode="numeric"
+                  autocomplete="off"
+                  required
+                  aria-describedby="f-guests-err"
+                />
+                <p class="field__error" id="f-guests-err" hidden>Tulis jumlah tamu dalam angka.</p>
+              </div>
+              <div class="field">
+                <label for="f-name">Nama</label>
+                <input id="f-name" name="nama" type="text" autocomplete="name" required aria-describedby="f-name-err" />
+                <p class="field__error" id="f-name-err" hidden>Tulis nama pemesan.</p>
+              </div>
+              <div class="field field--full">
+                <label for="f-email">Email</label>
+                <input
+                  id="f-email"
+                  name="email"
+                  type="email"
+                  autocomplete="email"
+                  inputmode="email"
+                  required
+                  aria-describedby="f-email-err"
+                />
+                <p class="field__error" id="f-email-err" hidden>Tulis alamat email dengan tanda @.</p>
+              </div>
+              <div class="btn-row"><button class="btn btn--primary" type="submit">Pesan kamar</button></div>
+              <p class="form__status" role="status" data-form-status></p>
+              <p class="t-small muted">Check-in mulai 14.00, check-out sampai 12.00.</p>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer closing footer--visit" id="contact" aria-labelledby="close-h">
+      <div class="wrap">
+        <div class="closing__cta close--word">
+          <div class="section-head--split">
+            <div>
+              <h2 id="close-h">Menginap di Bandung Wetan</h2>
+              <p class="t-lead">18 kamar, 3 lantai, taman di tengah hotel.</p>
+            </div>
+          </div>
+          <p class="close__word" aria-hidden="true">Tibera</p>
+        </div>
+        <div class="closing__links">
+          <div class="grid">
+            <div class="span-7 stack-4">
+              <address class="footer__address">Jalan Taman Cibeunying Selatan,<br />Bandung Wetan</address>
+              <p>Bandara Husein Sastranegara 5,6 km. <a class="link" href={map}>Petunjuk arah</a></p>
+            </div>
+            <div class="span-4 start-9 stack-4">
+              <h3>Check-in dan check-out</h3>
+              <dl class="hours">
+                <dt>Check-in</dt><dd>Mulai 14.00</dd>
+                <dt>Check-out</dt><dd>Sampai 12.00</dd>
+                <dt>Resepsionis</dt><dd>24 jam</dd>
+              </dl>
+            </div>
+          </div>
+          <div class="footer__legal">
+            <span>&copy; {year} Tibera Hotel</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <nav class="actionbar" aria-label="Aksi cepat">
+      <a class="btn btn--secondary" href={map}>Petunjuk arah</a>
+      <a class="btn btn--primary" href={book}>Pesan kamar</a>
+    </nav>
+
+    <script is:inline type="module" src="/assets/system.js"></script>
+    <script is:inline type="module" src="/assets/motion/motion.js"></script>
+    <script is:inline type="module" src="/assets/layout/layout.js"></script>
+  </body>
+</html>
