@@ -1,0 +1,45 @@
+---
+import Icon from '@/components/v2/Icon.astro';
+import { book } from '@/config/hotel';
+---
+
+<form
+  action={book.href}
+  method="get"
+  class="grid w-full gap-2 rounded-3xl bg-white p-2 text-ink shadow-2xl shadow-black/20 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_auto]"
+>
+  <label class="flex items-center gap-3 rounded-2xl border border-black/10 px-4 py-2.5">
+    <span class="flex size-9 flex-none items-center justify-center rounded-full bg-cream text-burgundy">
+      <Icon name="calendar" class="size-4" />
+    </span>
+    <span class="grid flex-1 text-left">
+      <span class="text-xs text-ink/60">Check-in</span>
+      <input name="datang" type="date" class="w-full bg-transparent text-sm outline-none" />
+    </span>
+  </label>
+  <label class="flex items-center gap-3 rounded-2xl border border-black/10 px-4 py-2.5">
+    <span class="flex size-9 flex-none items-center justify-center rounded-full bg-cream text-burgundy">
+      <Icon name="calendar" class="size-4" />
+    </span>
+    <span class="grid flex-1 text-left">
+      <span class="text-xs text-ink/60">Check-out</span>
+      <input name="pulang" type="date" class="w-full bg-transparent text-sm outline-none" />
+    </span>
+  </label>
+  <label class="flex items-center gap-3 rounded-2xl border border-black/10 px-4 py-2.5">
+    <span class="flex size-9 flex-none items-center justify-center rounded-full bg-cream text-burgundy">
+      <Icon name="users" class="size-4" />
+    </span>
+    <span class="grid flex-1 text-left">
+      <span class="text-xs text-ink/60">Tamu</span>
+      <select name="tamu" class="w-full bg-transparent text-sm outline-none">
+        <option>1 dewasa</option>
+        <option selected>2 dewasa</option>
+        <option>2 dewasa, 1 anak</option>
+      </select>
+    </span>
+  </label>
+  <button type="submit" class="btn-primary h-auto min-h-14 rounded-2xl px-7">
+    <Icon name="search" class="size-4" /> Cek kamar
+  </button>
+</form>
