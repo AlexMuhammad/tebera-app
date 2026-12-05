@@ -80,3 +80,16 @@
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+
+/* a row's second line (values, groups) */
+.rows .rows__name small {
+  display: block;
+  font-weight: 400;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 24px;
+}
+/* the hotel facts under the amenities */
+.fasilitas__rows {
+  margin-top: var(--s-7);
+}
