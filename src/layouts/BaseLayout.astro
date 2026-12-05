@@ -18,10 +18,11 @@ const { title, description } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
+    <meta name="theme-color" content="#641537" />
     <meta name="generator" content={Astro.generator} />
     <Seo title={title} description={description} />
   </head>
-  <body class="min-h-dvh bg-white text-neutral-900 antialiased">
+  <body class="bg-soft-white text-burgundy min-h-dvh antialiased">
     <slot />
   </body>
 </html>
