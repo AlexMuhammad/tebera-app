@@ -1,0 +1,35 @@
+---
+import { rooms } from '@/config/hotel';
+
+interface Props {
+  href: string;
+  more: string;
+}
+
+const { href, more } = Astro.props;
+---
+
+<div class="grid grid--top">
+  {rooms.map((room) => (
+    <a class="tile span-4" href={href}>
+      <div class="tile__media">
+        <img
+          src={room.img}
+          width={room.w}
+          height={room.h}
+          sizes="(max-width: 639px) 100vw, 384px"
+          alt={room.alt}
+          loading="lazy"
+          decoding="async"
+          data-source="client"
+          data-subject="room"
+        />
+      </div>
+      <div class="tile__head">
+        <h3>{room.name}</h3>
+      </div>
+      <p class="tile__facts">{room.facts}</p>
+      <span class="tile__more">{more}</span>
+    </a>
+  ))}
+</div>
