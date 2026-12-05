@@ -1,8 +1,7 @@
 ---
 import Icon from '@/components/v2/Icon.astro';
 import Logo from '@/components/v2/Logo.astro';
-import { book } from '@/config/hotel';
-import { navB } from '@/config/v2';
+import { bookB, navB } from '@/config/v2';
 
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 ---
@@ -25,8 +24,8 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
     ))}
   </nav>
   <div class="flex items-center gap-2">
-    <a href={book.href} class="btn-light hidden h-10 px-5 text-sm sm:inline-flex">
-      {book.label}
+    <a href={bookB.href} class="btn-light hidden h-10 px-5 text-sm sm:inline-flex">
+      {bookB.label}
     </a>
     <details class="relative md:hidden">
       <summary
@@ -41,8 +40,8 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
             {item.label}
           </a>
         ))}
-        <a href={book.href} class="btn-primary mt-1">
-          {book.label}
+        <a href={bookB.href} class="btn-primary mt-1">
+          {bookB.label}
         </a>
       </div>
     </details>

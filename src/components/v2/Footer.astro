@@ -1,8 +1,8 @@
 ---
 import Icon from '@/components/v2/Icon.astro';
 import Logo from '@/components/v2/Logo.astro';
-import { book, hotel } from '@/config/hotel';
-import { navB } from '@/config/v2';
+import { hotel } from '@/config/hotel';
+import { bookB, navB } from '@/config/v2';
 
 const year = new Date().getFullYear();
 ---
@@ -33,8 +33,8 @@ const year = new Date().getFullYear();
             </li>
           ))}
           <li>
-            <a href={book.href} class="hover:underline">
-              {book.label}
+            <a href={bookB.href} class="hover:underline">
+              {bookB.label}
             </a>
           </li>
         </ul>

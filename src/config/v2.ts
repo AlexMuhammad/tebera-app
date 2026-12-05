@@ -3,7 +3,12 @@ export const navB = [
   { label: 'Beranda', href: '/v2' },
   { label: 'Kamar', href: '/v2/kamar' },
   { label: 'Tentang', href: '/v2/tentang' },
+  { label: 'Lokasi', href: '/v2#lokasi' },
 ] as const;
+
+export const bookB = { label: 'Pesan kamar', href: '/v2/pesan' } as const;
+
+export const slug = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 
 export const roomsB = [
   {
