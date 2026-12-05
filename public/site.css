@@ -72,3 +72,11 @@
     aspect-ratio: 4 / 3;
   }
 }
+
+/* the room tile's booking line: the whole tile is the link, this line says where it goes */
+.tile__more {
+  color: var(--accent);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

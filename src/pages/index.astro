@@ -102,6 +102,7 @@ const year = new Date().getFullYear();
       <section class="hero hero--place" data-enter aria-labelledby="hero-h">
         <img
           class="hero__bg"
+          data-phone-fill
           src="/assets/img/tibera/kamar-twin-1325.webp"
           srcset="/assets/img/tibera/kamar-twin-960.webp 960w, /assets/img/tibera/kamar-twin-1325.webp 1325w"
           sizes="100vw"
@@ -221,7 +222,7 @@ const year = new Date().getFullYear();
                 <h3>Deluxe Garden</h3>
               </div>
               <p class="tile__facts">1 ranjang double atau 2 single, dengan balkon atau teras</p>
-              <span class="link">Pesan kamar ini</span>
+              <span class="tile__more">Pesan kamar ini</span>
             </a>
             <a class="tile span-4" href={book}>
               <div class="tile__media">
@@ -241,7 +242,7 @@ const year = new Date().getFullYear();
                 <h3>Deluxe Twin atau Double</h3>
               </div>
               <p class="tile__facts">1 ranjang double atau 2 single, meja kerja dan TV kabel</p>
-              <span class="link">Pesan kamar ini</span>
+              <span class="tile__more">Pesan kamar ini</span>
             </a>
             <a class="tile span-4" href={book}>
               <div class="tile__media">
@@ -261,13 +262,13 @@ const year = new Date().getFullYear();
                 <h3>Suite King</h3>
               </div>
               <p class="tile__facts">1 ranjang double, bathtub dan shower</p>
-              <span class="link">Pesan kamar ini</span>
+              <span class="tile__more">Pesan kamar ini</span>
             </a>
           </div>
         </div>
       </section>
 
-      <section class="section" id="tidur" aria-labelledby="tidur-h">
+      <section class="section" id="tidur" style="--hm: 2" aria-labelledby="tidur-h">
         <div class="wrap">
           <div class="section-head section-head--row">
             <div>
