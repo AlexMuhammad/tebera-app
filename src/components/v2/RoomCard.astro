@@ -1,0 +1,58 @@
+---
+import Icon from '@/components/v2/Icon.astro';
+
+interface Props {
+  name: string;
+  img: string;
+  alt: string;
+  guests: string;
+  bed: string;
+  extra: string;
+  price: string;
+  href: string;
+  delay?: number;
+}
+
+const { name, img, alt, guests, bed, extra, price, href, delay = 0 } = Astro.props;
+---
+
+<a
+  href={href}
+  data-reveal
+  style={`--d:${delay}ms`}
+  class="group relative block aspect-[4/5] overflow-hidden rounded-3xl bg-ink sm:aspect-[4/4.6]"
+>
+  <img
+    src={img}
+    alt={alt}
+    loading="lazy"
+    class="absolute inset-0 size-full object-cover transition duration-700 group-hover:scale-105"
+  />
+  <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent"></div>
+  <div class="absolute inset-x-0 bottom-0 p-5 text-white">
+    <h3 class="text-2xl">{name}</h3>
+    <ul class="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[15px] text-white/90">
+      <li class="flex items-center gap-1.5">
+        <Icon name="users" class="size-4" />
+        {guests}
+      </li>
+      <li class="flex items-center gap-1.5">
+        <Icon name="bed" class="size-4" />
+        {bed}
+      </li>
+      <li class="flex items-center gap-1.5">
+        <Icon name="star" class="size-4" />
+        {extra}
+      </li>
+    </ul>
+    <div class="mt-4 flex items-center justify-between">
+      <p class="text-lg font-medium text-mauve">
+        {price}
+        <span class="text-sm text-white/70"> / malam</span>
+      </p>
+      <span class="flex size-10 items-center justify-center rounded-full bg-white text-burgundy transition group-hover:translate-x-1">
+        <Icon name="arrow" class="size-4" />
+      </span>
+    </div>
+  </div>
+</a>
