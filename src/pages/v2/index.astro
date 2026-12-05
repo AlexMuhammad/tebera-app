@@ -1,0 +1,317 @@
+---
+import BookingBar from '@/components/v2/BookingBar.astro';
+import Icon from '@/components/v2/Icon.astro';
+import Navbar from '@/components/v2/Navbar.astro';
+import RoomCard from '@/components/v2/RoomCard.astro';
+import { book, hotel } from '@/config/hotel';
+import { roomsB as rooms } from '@/config/v2';
+import V2Layout from '@/layouts/V2Layout.astro';
+
+const perks = [
+  {
+    icon: 'moon',
+    title: 'Kamar untuk tidur pulas',
+    text: 'Aroma diffuser, teh chamomile hangat dan camilan malam sudah menunggu di kamar.',
+  },
+  {
+    icon: 'pin',
+    title: 'Dekat pusat kota',
+    text: '1,1 km ke Gedung Sate dan 2 km ke Jalan Braga. Banyak kuliner Bandung di sekitar hotel.',
+  },
+  {
+    icon: 'shield',
+    title: 'Resepsionis 24 jam',
+    text: 'Datang larut malam pun tetap disambut. Keamanan berjaga sepanjang hari.',
+  },
+  {
+    icon: 'coffee',
+    title: 'Sarapan di hotel',
+    text: `Tambah sarapan ${hotel.extraBreakfast} per orang, disajikan di ruang makan hotel.`,
+  },
+] as const;
+
+const gallery = [
+  { src: '/assets/img/hd/lobi-1600.webp', alt: 'Lobi dengan dinding kayu dan kursi santai' },
+  { src: '/assets/img/hd/pintu-masuk-1600.webp', alt: 'Pintu kayu melengkung diapit tanaman' },
+  { src: '/assets/img/hd/sarapan-1600.webp', alt: 'Sarapan dengan wafel, telur dan buah' },
+  {
+    src: '/assets/img/hd/kamar-putih-1600.webp',
+    alt: 'Kamar dengan ranjang putih dan lampu dinding',
+  },
+  { src: '/assets/img/hd/diffuser-1200.webp', alt: 'Diffuser aroma di meja kayu dekat jendela' },
+];
+const suite = rooms[2];
+---
+
+<V2Layout
+  title="Tibera Hotel: hotel bernuansa Bali di Taman Cibeunying, Bandung (versi B)"
+  description="Hotel 18 kamar bernuansa Bali di Bandung Wetan, 1,1 km dari Gedung Sate. Kamar mulai Rp426.000 per malam."
+>
+  <div class="p-3 md:p-5">
+    <section class="relative isolate overflow-hidden rounded-[28px] bg-ink">
+      <img
+        src="/assets/img/hd/hero-kamar-kayu-2400.webp"
+        srcset="/assets/img/hd/hero-kamar-kayu-1600.webp 1600w, /assets/img/hd/hero-kamar-kayu-2400.webp 2400w"
+        sizes="100vw"
+        alt="Kamar dengan ranjang kayu rendah dan jendela besar ke taman tropis"
+        class="absolute inset-0 -z-10 size-full object-cover"
+        fetchpriority="high"
+      />
+      <div class="absolute inset-0 -z-10 bg-gradient-to-b from-black/60 via-black/25 to-black/55"></div>
+      <Navbar />
+      <div class="mx-auto flex min-h-[80svh] max-w-5xl flex-col items-center justify-center px-5 pt-4 pb-12 text-center text-white md:pb-16">
+        <p class="animate-rise inline-flex items-center gap-2 rounded-full bg-white/15 px-4 py-2 text-sm backdrop-blur">
+          <Icon name="star" class="size-4 text-mauve" />
+          {hotel.rating}
+        </p>
+        <h1 class="animate-rise mt-6 text-4xl leading-[1.05] [animation-delay:120ms] sm:text-5xl md:text-7xl">
+          Tidur pulas di tengah
+          <br class="hidden sm:block" /> Kota Bandung
+        </h1>
+        <p class="animate-rise mt-5 max-w-xl text-lg text-white/85 [animation-delay:240ms]">
+          Hotel 18 kamar bernuansa Bali di Taman Cibeunying, 1,1 km dari Gedung Sate. Kamar mulai
+          Rp426.000 per malam.
+        </p>
+        <div class="animate-rise mt-10 w-full [animation-delay:360ms]">
+          <BookingBar />
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="px-5 py-16 md:px-10 md:py-20">
+    <div class="mx-auto max-w-7xl">
+      <div
+        class="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end"
+        data-reveal
+      >
+        <div>
+          <p class="eyebrow">Kamar</p>
+          <h2 class="mt-2 text-3xl md:text-5xl">Pilih kamar yang pas</h2>
+          <p class="mt-3 max-w-lg text-ink/75">
+            Tiga tipe kamar dengan seprai putih dan kayu hangat. Harga mengikuti tanggal menginap.
+          </p>
+        </div>
+        <a
+          href="/v2/kamar"
+          class="inline-flex items-center gap-2 font-medium text-burgundy hover:underline"
+        >
+          Lihat semua kamar <Icon name="arrow" class="size-4" />
+        </a>
+      </div>
+      <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {rooms.map((r, i) => (
+          <RoomCard
+            name={r.name}
+            img={r.img}
+            alt={r.alt}
+            guests={r.guests}
+            bed={r.bed}
+            extra={r.extra}
+            price={r.price}
+            href="/v2/kamar"
+            delay={i * 100}
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="px-3 md:px-5">
+    <div class="rounded-[28px] bg-mauve/70 px-5 py-14 md:px-10 md:py-20">
+      <div class="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2">
+        <div>
+          <div data-reveal>
+            <p class="eyebrow">Kenapa Tibera</p>
+            <h2 class="mt-2 text-3xl md:text-5xl">Hotel kecil yang serius soal tidur</h2>
+            <p class="mt-3 max-w-lg text-ink/75">
+              Nama Tibera diambil dari kata Sunda tibra, artinya tidur pulas. Semua di hotel ini
+              disiapkan untuk itu.
+            </p>
+          </div>
+          <div class="mt-10 grid gap-6 sm:grid-cols-2">
+            {perks.map((p, i) => (
+              <div data-reveal style={`--d:${i * 80}ms`}>
+                <span class="flex size-11 items-center justify-center rounded-2xl bg-white text-burgundy">
+                  <Icon name={p.icon} />
+                </span>
+                <h3 class="mt-4 text-lg">{p.title}</h3>
+                <p class="mt-1.5 text-base text-ink/75">{p.text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div class="relative mx-auto w-full max-w-lg" data-reveal>
+          <img
+            src="/assets/img/hd/pintu-masuk-1600.webp"
+            alt="Pintu kayu melengkung di teras putih, diapit tanaman hijau"
+            loading="lazy"
+            class="aspect-[4/5] w-full rounded-3xl object-cover shadow-xl"
+          />
+          <img
+            src="/assets/img/hd/tidur-1600.webp"
+            alt="Tamu tidur nyenyak di bawah selimut tebal"
+            loading="lazy"
+            class="absolute top-16 -left-4 aspect-[4/3] w-1/2 rounded-2xl border-4 border-white object-cover shadow-xl md:-left-12"
+          />
+          <p class="absolute top-5 right-5 inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm shadow-lg">
+            <Icon name="star" class="size-4 text-burgundy" /> 8,7 di Traveloka
+          </p>
+          <p class="absolute bottom-10 -left-2 inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm shadow-lg md:-left-10">
+            <Icon name="bed" class="size-4 text-burgundy" /> 18 kamar, 3 lantai
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="px-3 py-16 md:px-5 md:py-20">
+    <div class="relative isolate overflow-hidden rounded-[28px] bg-ink">
+      <img
+        data-gallery-main
+        src={gallery[0].src}
+        alt={gallery[0].alt}
+        loading="lazy"
+        class="absolute inset-0 -z-10 size-full object-cover transition-opacity duration-500"
+      />
+      <div class="absolute inset-0 -z-10 bg-gradient-to-r from-black/70 via-black/35 to-black/10"></div>
+      <div class="grid gap-10 px-6 py-14 md:grid-cols-2 md:px-12 md:py-20">
+        <div class="text-white" data-reveal>
+          <p class="text-sm font-medium text-mauve">Suasana</p>
+          <h2 class="mt-2 text-3xl md:text-5xl">Nuansa Bali di tengah Bandung</h2>
+          <p class="mt-4 max-w-md text-white/80">
+            Pintu kayu, tanaman tropis dan taman di tengah hotel. Cuma 18 kamar, jadi suasananya
+            tetap tenang.
+          </p>
+        </div>
+        <div class="md:justify-self-end" data-reveal>
+          <div class="flex max-w-sm gap-4 rounded-3xl bg-white p-3 text-ink shadow-2xl">
+            <img
+              src={suite.img}
+              alt={suite.alt}
+              loading="lazy"
+              class="aspect-square w-28 rounded-2xl object-cover"
+            />
+            <div class="flex flex-1 flex-col justify-between py-1 pr-1">
+              <div>
+                <h3 class="text-lg">{suite.name}</h3>
+                <p class="mt-1 flex items-center gap-3 text-xs text-ink/60">
+                  <span class="flex items-center gap-1">
+                    <Icon name="bed" class="size-3.5" />
+                    {suite.bed}
+                  </span>
+                  <span class="flex items-center gap-1">
+                    <Icon name="bath" class="size-3.5" />
+                    {suite.extra}
+                  </span>
+                </p>
+              </div>
+              <div class="mt-3 flex items-center justify-between gap-3">
+                <p class="font-medium text-burgundy">
+                  {suite.price}
+                  <span class="text-xs text-ink/60">/malam</span>
+                </p>
+                <a href={book.href} class="btn-primary h-9 px-4 text-sm">
+                  Pesan
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="flex gap-3 overflow-x-auto px-6 pb-8 md:px-12 md:pb-12">
+        {gallery.map((g, i) => (
+          <button
+            type="button"
+            data-gallery-thumb={g.src}
+            data-alt={g.alt}
+            aria-label={`Tampilkan foto: ${g.alt}`}
+            class:list={[
+              'size-16 flex-none overflow-hidden rounded-full border-2 transition md:size-20',
+              i === 0 ? 'border-white' : 'border-white/30 hover:border-white/70',
+            ]}
+          >
+            <img src={g.src} alt="" loading="lazy" class="size-full object-cover" />
+          </button>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="px-3 md:px-5">
+    <div class="rounded-[28px] bg-white px-6 py-14 md:px-12 md:py-16">
+      <div class="mx-auto grid max-w-6xl items-center gap-10 md:grid-cols-[1fr_1.4fr]">
+        <div data-reveal>
+          <p class="eyebrow">Angka</p>
+          <h2 class="mt-2 text-3xl md:text-5xl">Ribuan tamu sudah menginap</h2>
+        </div>
+        <div class="grid gap-4 sm:grid-cols-3">
+          <div class="rounded-3xl bg-cream p-6" data-reveal>
+            <p class="font-display text-4xl text-burgundy">
+              8,7<span class="text-lg text-ink/50">/10</span>
+            </p>
+            <p class="mt-2 text-sm text-ink/75">Rating Traveloka dari 2.913 ulasan</p>
+          </div>
+          <div class="rounded-3xl bg-cream p-6" data-reveal style="--d:80ms">
+            <p class="font-display text-4xl text-burgundy">18</p>
+            <p class="mt-2 text-sm text-ink/75">Kamar di 3 lantai</p>
+          </div>
+          <div class="rounded-3xl bg-cream p-6" data-reveal style="--d:160ms">
+            <p class="font-display text-4xl text-burgundy">
+              1,1<span class="text-lg text-ink/50"> km</span>
+            </p>
+            <p class="mt-2 text-sm text-ink/75">Ke Gedung Sate</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="px-5 py-16 md:px-10 md:py-20">
+    <div class="mx-auto grid max-w-7xl items-center gap-10 md:grid-cols-2">
+      <img
+        src="/assets/img/hd/lampu-kamar-1600.webp"
+        alt="Lampu dinding menyala di samping ranjang putih"
+        loading="lazy"
+        class="aspect-[4/3] w-full rounded-[28px] object-cover"
+        data-reveal
+      />
+      <div data-reveal>
+        <p class="eyebrow">Pesan sekarang</p>
+        <h2 class="mt-2 text-3xl md:text-5xl">Siap istirahat di Bandung?</h2>
+        <p class="mt-4 max-w-md text-ink/75">
+          Pesan langsung ke hotel. Check-in mulai 14.00, check-out sampai 12.00.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href={book.href} class="btn-primary">
+            {book.label} <Icon name="arrow" class="size-4" />
+          </a>
+          <a href="/v2/kamar" class="btn-ghost text-burgundy">
+            Lihat kamar
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // gallery: a thumbnail swaps the banner photo
+    const main = document.querySelector<HTMLImageElement>('[data-gallery-main]');
+    const thumbs = document.querySelectorAll<HTMLButtonElement>('[data-gallery-thumb]');
+    thumbs.forEach((t) =>
+      t.addEventListener('click', () => {
+        if (!main) return;
+        main.style.opacity = '0';
+        setTimeout(() => {
+          main.src = t.dataset.galleryThumb ?? main.src;
+          main.alt = t.dataset.alt ?? '';
+          main.style.opacity = '1';
+        }, 250);
+        thumbs.forEach((o) => {
+          o.classList.toggle('border-white', o === t);
+          o.classList.toggle('border-white/30', o !== t);
+        });
+      }),
+    );
+  </script>
+</V2Layout>
