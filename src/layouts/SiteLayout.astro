@@ -1,9 +1,11 @@
 ---
 import Logo from '@/components/Logo.astro';
 import WhatsAppFloat from '@/components/WhatsAppFloat.astro';
-import { book, hotel, nav } from '@/config/hotel';
+import { hotel } from '@/config/hotel';
+import { type Lang, routes, switchPath, t } from '@/i18n/ui';
 
 interface Props {
+  lang?: Lang;
   title: string;
   description: string;
   /** dealt moment ids used on this page, preloaded in the head */
@@ -14,20 +16,50 @@ interface Props {
   closeAction?: boolean;
 }
 
-const {
-  title,
-  description,
-  moments = [],
-  closeTitle = 'Siap istirahat di Bandung?',
-  closeLine = `Pesan langsung ke hotel. Check-in ${hotel.checkIn.toLowerCase()}, check-out ${hotel.checkOut.toLowerCase()}.`,
-  closeAction = true,
-} = Astro.props;
+const { lang = 'id', title, description, moments = [], closeAction = true } = Astro.props;
+const d = t(lang);
+const closeTitle = Astro.props.closeTitle ?? d.foot.title;
+const closeLine = Astro.props.closeLine ?? d.foot.line;
+const book = { label: d.book, href: routes.book[lang] };
+const nav = [
+  { label: d.nav.rooms, href: routes.rooms[lang] },
+  { label: d.nav.about, href: routes.about[lang] },
+  { label: d.nav.location, href: `${routes.home[lang] === '/' ? '' : routes.home[lang]}/#lokasi` },
+];
+const other = switchPath(Astro.url.pathname);
+const site = Astro.site ?? new URL('https://tebera.example.com');
+const idPath = lang === 'id' ? Astro.url.pathname : other;
+const enPath = lang === 'en' ? Astro.url.pathname : other;
+const flagId = `<svg class="tb-flag" viewBox="0 0 30 20" aria-hidden="true">
+                <rect width="30" height="10" fill="#e70011" />
+                <rect y="10" width="30" height="10" fill="#fff" />
+              </svg>`;
+const flagEn = `<svg class="tb-flag" viewBox="0 0 60 30" aria-hidden="true">
+                <clipPath id="tb-uk">
+                  <path d="M0 0v30h60V0z" />
+                </clipPath>
+                <clipPath id="tb-uk-t">
+                  <path d="M30 15h30v15zv15H0zH0V0zV0h30z" />
+                </clipPath>
+                <g clip-path="url(#tb-uk)">
+                  <path d="M0 0v30h60V0z" fill="#012169" />
+                  <path d="m0 0 60 30m0-30L0 30" stroke="#fff" stroke-width="6" />
+                  <path
+                    d="m0 0 60 30m0-30L0 30"
+                    clip-path="url(#tb-uk-t)"
+                    stroke="#C8102E"
+                    stroke-width="4"
+                  />
+                  <path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10" />
+                  <path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6" />
+                </g>
+              </svg>`;
 const year = new Date().getFullYear();
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 ---
 
 <!doctype html>
-<html lang="id" data-type="place" data-radius="soft" data-buttons="block" data-motion>
+<html lang={lang} data-type="place" data-radius="soft" data-buttons="block" data-motion>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -41,6 +73,10 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta name="theme-color" content="#edeae0" />
     <!-- <link rel="canonical" href="https://[domain Tibera]/"> once the domain is known -->
+    <link rel="alternate" hreflang="id" href={new URL(idPath, site).href} />
+    <link rel="alternate" hreflang="en" href={new URL(enPath, site).href} />
+    <link rel="alternate" hreflang="x-default" href={new URL(idPath, site).href} />
+    <meta property="og:locale" content={lang === 'id' ? 'id_ID' : 'en_US'} />
     <meta name="site-kind" content="other" />
     <meta name="page-type" content="place" />
     <meta name="page-kind" content="place" />
@@ -75,12 +111,12 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
     <header class="nav nav--split">
       <div class="wrap nav__bar">
         <a class="skip-link" href="#top">
-          Langsung ke isi
+          {d.skip}
         </a>
-        <a class="nav__logo" href="/" aria-label="Tibera Hotel, beranda">
+        <a class="nav__logo" href={routes.home[lang]} aria-label={d.homeAria}>
           <Logo />
         </a>
-        <nav class="nav__links" aria-label="Utama">
+        <nav class="nav__links" aria-label={d.navMain}>
           {nav.map((item) => (
             <div class="nav__item">
               <a
@@ -94,11 +130,44 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
           ))}
         </nav>
         <div class="nav__actions">
+          <details class="tb-lang-dd">
+            <summary aria-label={d.switchAria}>
+              {lang === 'id' ? <Fragment set:html={flagId} /> : <Fragment set:html={flagEn} />}
+              <span>{lang.toUpperCase()}</span>
+              <svg class="tb-lang-dd__chev" viewBox="0 0 12 12" aria-hidden="true">
+                <path d="m3 4.5 3 3 3-3" />
+              </svg>
+            </summary>
+            <ul class="tb-lang-dd__menu">
+              <li>
+                <a
+                  href={idPath}
+                  hreflang="id"
+                  lang="id"
+                  aria-current={lang === 'id' ? 'true' : undefined}
+                >
+                  <Fragment set:html={flagId} />
+                  Bahasa Indonesia
+                </a>
+              </li>
+              <li>
+                <a
+                  href={enPath}
+                  hreflang="en"
+                  lang="en"
+                  aria-current={lang === 'en' ? 'true' : undefined}
+                >
+                  <Fragment set:html={flagEn} />
+                  English
+                </a>
+              </li>
+            </ul>
+          </details>
           <a class="btn btn--primary" href={book.href}>
             {book.label}
           </a>
         </div>
-        <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+        <button class="nav__toggle" type="button" aria-expanded="false" aria-label={d.menu}>
           <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
             <path
               d="M2 5h14M2 13h14"
@@ -134,15 +203,13 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
         <div class="tb-foot__cols">
           <div>
             <Logo withHotel />
-            <p class="tb-foot__blurb">
-              Hotel 18 kamar bernuansa Bali di Taman Cibeunying, Bandung.
-            </p>
+            <p class="tb-foot__blurb">{d.foot.blurb}</p>
           </div>
           <div>
-            <h3>Halaman</h3>
+            <h3>{d.foot.pages}</h3>
             <ul>
               <li>
-                <a href="/">Beranda</a>
+                <a href={routes.home[lang]}>{d.nav.home}</a>
               </li>
               {nav.map((item) => (
                 <li>
@@ -155,7 +222,7 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
             </ul>
           </div>
           <div>
-            <h3>Alamat</h3>
+            <h3>{d.foot.address}</h3>
             <address>
               <a href={hotel.map} target="_blank" rel="noopener">
                 {hotel.street},<br />
@@ -164,19 +231,19 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
             </address>
             <p>
               <a href={hotel.map} target="_blank" rel="noopener">
-                Petunjuk arah
+                {d.directions}
               </a>
             </p>
           </div>
           <div>
-            <h3>Menginap</h3>
+            <h3>{d.foot.stay}</h3>
             <dl class="tb-foot__hours">
               <dt>Check-in</dt>
-              <dd>{hotel.checkIn}</dd>
+              <dd>{d.checkIn}</dd>
               <dt>Check-out</dt>
-              <dd>{hotel.checkOut}</dd>
-              <dt>Resepsionis</dt>
-              <dd>24 jam</dd>
+              <dd>{d.checkOut}</dd>
+              <dt>{d.reception}</dt>
+              <dd>{d.allDay}</dd>
             </dl>
           </div>
         </div>
@@ -189,9 +256,9 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
       </div>
     </footer>
 
-    <nav class="actionbar" aria-label="Aksi cepat">
+    <nav class="actionbar" aria-label={d.quickActions}>
       <a class="btn btn--secondary" href={hotel.map} target="_blank" rel="noopener">
-        Petunjuk arah
+        {d.directions}
       </a>
       <a class="btn btn--primary" href={book.href}>
         {book.label}
@@ -201,6 +268,19 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
     <script is:inline type="module" src="/assets/system.js"></script>
     <script is:inline type="module" src="/assets/motion/motion.js"></script>
     <script is:inline type="module" src="/assets/layout/layout.js"></script>
-    <WhatsAppFloat />
+    <WhatsAppFloat lang={lang} />
+    <script is:inline>
+      document.addEventListener('click', (e) => {
+        document.querySelectorAll('.tb-lang-dd[open]').forEach((dd) => {
+          if (!dd.contains(e.target)) dd.removeAttribute('open');
+        });
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape')
+          document
+            .querySelectorAll('.tb-lang-dd[open]')
+            .forEach((dd) => dd.removeAttribute('open'));
+      });
+    </script>
   </body>
 </html>

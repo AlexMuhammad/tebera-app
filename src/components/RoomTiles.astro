@@ -1,16 +1,19 @@
 ---
 import { rooms } from '@/config/hotel';
+import { type Lang, t } from '@/i18n/ui';
 
 interface Props {
   href: string;
   more: string;
+  lang?: Lang;
 }
 
-const { href, more } = Astro.props;
+const { href, more, lang = 'id' } = Astro.props;
+const d = t(lang);
 ---
 
 <div class="grid grid--top">
-  {rooms.map((room) => (
+  {rooms.map((room, i) => (
     <a class="tile span-4" href={href}>
       <div class="tile__media">
         <img
@@ -18,7 +21,7 @@ const { href, more } = Astro.props;
           width={room.w}
           height={room.h}
           sizes="(max-width: 639px) 100vw, 384px"
-          alt={room.alt}
+          alt={d.rooms[i].alt}
           loading="lazy"
           decoding="async"
           data-source="client"
@@ -26,10 +29,10 @@ const { href, more } = Astro.props;
         />
       </div>
       <div class="tile__head">
-        <h3>{room.name}</h3>
+        <h3>{d.rooms[i].name}</h3>
       </div>
       <ul class="tb-chips">
-        {room.chips.map((c) => (
+        {d.rooms[i].chips.map((c) => (
           <li>{c}</li>
         ))}
       </ul>

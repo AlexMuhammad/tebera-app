@@ -14,8 +14,7 @@ export const hotel = {
   rating: '8,7 dari 10 di Traveloka, 2.913 ulasan',
   bookingEmail: 'halo@tibera.example',
   mapEmbed: 'https://www.google.com/maps?q=Tibera+Hotel+Taman+Cibeunying+Bandung&output=embed',
-  // TODO: ganti dengan nomor WhatsApp asli Tibera (format 62..., tanpa + dan spasi)
-  whatsapp: '6281200000000',
+  whatsapp: '6281809257386',
 } as const;
 
 export const nav = [
