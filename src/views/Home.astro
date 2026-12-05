@@ -1,0 +1,118 @@
+---
+import HeroPlace from '@/components/HeroPlace.astro';
+import RoomTiles from '@/components/RoomTiles.astro';
+import { hotel } from '@/config/hotel';
+import { type Lang, routes, t } from '@/i18n/ui';
+import SiteLayout from '@/layouts/SiteLayout.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const d = t(lang);
+const h = d.home;
+---
+
+<SiteLayout lang={lang} title={h.title} description={h.description} moments={['picture-develops']}>
+  <HeroPlace
+    title={h.h1}
+    lead={h.lead}
+    img="/assets/img/hd/hero-kamar-kayu-1600.webp"
+    srcset="/assets/img/hd/hero-kamar-kayu-1600.webp 1600w, /assets/img/hd/hero-kamar-kayu-2400.webp 2400w"
+    w={2400}
+    h={1600}
+    pos="50% 55%"
+    alt={h.heroAlt}
+    action={{ label: d.book, href: routes.book[lang] }}
+    secondary={{ label: h.seeRooms, href: routes.rooms[lang] }}
+    facts={h.facts}
+  />
+
+  <section class="section" id="kamar" aria-labelledby="kamar-h">
+    <div class="wrap">
+      <div class="section-head section-head--row">
+        <div>
+          <h2 id="kamar-h">{h.roomsH}</h2>
+          <p>{h.roomsP}</p>
+        </div>
+        <a class="link" href={routes.rooms[lang]}>
+          {h.allRooms}
+        </a>
+      </div>
+      <RoomTiles lang={lang} href={routes.rooms[lang]} more={h.seeRoom} />
+    </div>
+  </section>
+
+  <section class="section" id="tidur" aria-labelledby="tidur-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="tidur-h">{h.sleepH}</h2>
+        <p>{h.sleepP}</p>
+      </div>
+      <div class="grid grid--top">
+        <ul class="tb-perks span-6">
+          {h.perks.map((p) => (
+            <li>
+              <h3>{p.title}</h3>
+              <p>{p.text}</p>
+            </li>
+          ))}
+        </ul>
+        <figure class="develop span-6 start-7" data-moment="picture-develops">
+          <img
+            src="/assets/img/hd/tidur-1600.webp"
+            width="1600"
+            height="1067"
+            alt={h.sleepAlt}
+            loading="lazy"
+            decoding="async"
+            data-source="client"
+            data-subject="room"
+          />
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="lokasi" data-place="visit" aria-labelledby="lokasi-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="lokasi-h">{h.locH}</h2>
+      </div>
+      <div class="grid grid--top">
+        <div class="visit visit--card span-6">
+          <address class="visit__address">
+            <a class="tb-addr" href={hotel.map} target="_blank" rel="noopener">
+              {hotel.street},<br />
+              {hotel.district}, {hotel.city}
+            </a>
+          </address>
+          <ul class="tb-near">
+            {h.nearby.map((n) => (
+              <li>
+                <span>{n.place}</span>
+                <strong>{n.km}</strong>
+              </li>
+            ))}
+          </ul>
+          <a class="link" href={hotel.map} target="_blank" rel="noopener">
+            {h.openMaps}
+          </a>
+        </div>
+        <figure class="pl-photo pl-photo--end span-6 start-7" style="--pl-r: 1">
+          <img
+            src="/assets/img/hd/pintu-masuk-1600.webp"
+            width="1600"
+            height="1067"
+            alt={h.doorAlt}
+            loading="lazy"
+            decoding="async"
+            style="--pos: 50% 40%"
+            data-source="client"
+            data-subject="shopfront"
+          />
+        </figure>
+      </div>
+    </div>
+  </section>
+</SiteLayout>

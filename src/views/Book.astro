@@ -1,0 +1,156 @@
+---
+import { hotel } from '@/config/hotel';
+import { type Lang, t } from '@/i18n/ui';
+import SiteLayout from '@/layouts/SiteLayout.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const d = t(lang);
+const b = d.bookPage;
+const w = d.wa;
+---
+
+<SiteLayout
+  lang={lang}
+  title={b.title}
+  description={b.description}
+  closeTitle={b.close}
+  closeAction={false}
+>
+  <section class="section" id="form" aria-labelledby="form-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h1 id="form-h">{b.h1}</h1>
+        <p>{b.lead}</p>
+      </div>
+      <div class="grid grid--top">
+        <form
+          class="form span-6"
+          action={`https://wa.me/${hotel.whatsapp}`}
+          method="post"
+          enctype="text/plain"
+          data-endpoint=""
+          data-sent={b.sent}
+          novalidate
+        >
+          <div class="field">
+            <label for="f-in">{b.inLabel}</label>
+            <input
+              id="f-in"
+              name="datang"
+              type="text"
+              autocomplete="off"
+              required
+              aria-describedby="f-in-err"
+            />
+            <p class="field__error" id="f-in-err" hidden>
+              {b.inErr}
+            </p>
+          </div>
+          <div class="field">
+            <label for="f-out">{b.outLabel}</label>
+            <input
+              id="f-out"
+              name="pulang"
+              type="text"
+              autocomplete="off"
+              required
+              aria-describedby="f-out-err"
+            />
+            <p class="field__error" id="f-out-err" hidden>
+              {b.outErr}
+            </p>
+          </div>
+          <div class="field">
+            <label for="f-room">{b.roomLabel}</label>
+            <select id="f-room" name="kamar">
+              {d.rooms.map((r) => (
+                <option>{r.name}</option>
+              ))}
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-guests">{b.guestsLabel}</label>
+            <input
+              id="f-guests"
+              name="tamu"
+              type="text"
+              inputmode="numeric"
+              autocomplete="off"
+              required
+              aria-describedby="f-guests-err"
+            />
+            <p class="field__error" id="f-guests-err" hidden>
+              {b.guestsErr}
+            </p>
+          </div>
+          <div class="field">
+            <label for="f-name">{b.nameLabel}</label>
+            <input
+              id="f-name"
+              name="nama"
+              type="text"
+              autocomplete="name"
+              required
+              aria-describedby="f-name-err"
+            />
+            <p class="field__error" id="f-name-err" hidden>
+              {b.nameErr}
+            </p>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn--primary" type="submit">
+              {b.submit}
+            </button>
+          </div>
+          <p class="form__status" role="status" data-form-status></p>
+          <p class="t-small muted">{b.note}</p>
+        </form>
+        <script is:inline define:vars={{ wa: hotel.whatsapp, w }}>
+          (() => {
+            const form = document.querySelector('#form form');
+            const q = new URLSearchParams(location.search);
+            for (const k of ['datang', 'pulang', 'kamar', 'tamu']) {
+              const v = q.get(k);
+              if (v && form.elements[k]) form.elements[k].value = v;
+            }
+            // runs before the kit's own form handler: a complete form goes to WhatsApp,
+            // an incomplete one is left to the kit, which shows the field errors
+            document.addEventListener(
+              'submit',
+              (e) => {
+                if (e.target !== form || !form.checkValidity()) return;
+                e.preventDefault();
+                e.stopImmediatePropagation();
+                const f = form.elements;
+                const text = [
+                  w.hello,
+                  '',
+                  `${w.name}: ${f.nama.value}`,
+                  `${w.room}: ${f.kamar.value}`,
+                  `${w.in}: ${f.datang.value}`,
+                  `${w.out}: ${f.pulang.value}`,
+                  `${w.guests}: ${f.tamu.value}`,
+                ].join('\n');
+                window.location.href = `https://wa.me/${wa}?text=${encodeURIComponent(text)}`;
+              },
+              true,
+            );
+          })();
+        </script>
+        <figure class="pl-photo pl-photo--end span-6 start-7" style="--pl-r: 1.3333">
+          <img
+            src="/assets/img/hd/lampu-kamar-1600.webp"
+            width="1600"
+            height="1067"
+            alt={b.photoAlt}
+            data-source="client"
+            data-subject="room"
+          />
+        </figure>
+      </div>
+    </div>
+  </section>
+</SiteLayout>
