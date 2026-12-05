@@ -1,0 +1,46 @@
+{
+ "note": "Credits for the photographs in this folder: photos.mjs credits prints the footer block for the ones the pages use.",
+ "photos": [
+  {
+   "file": "photo-m61777177-960.jpg",
+   "files": [
+    "photo-m61777177-500.jpg",
+    "photo-m61777177-960.jpg"
+   ],
+   "id": "m61777177",
+   "alt": "Stack of folded wool blankets, grey, lime and pale knit, on a dark wooden table in warm light",
+   "by": "Kelly Sikkema",
+   "licence": "CC0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Kelly_Sikkema_2016-03-09_(Unsplash).jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-m61665613-960.jpg",
+   "files": [
+    "photo-m61665613-500.jpg",
+    "photo-m61665613-960.jpg"
+   ],
+   "id": "m61665613",
+   "alt": "A small jug of milk and a bowl of fruit and granola on a cork mat by a bright window",
+   "by": "Carissa Gan",
+   "licence": "CC0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Healthy_Breakfast_1_(Unsplash).jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-m150619721-500.jpg",
+   "files": [
+    "photo-m150619721-500.jpg"
+   ],
+   "id": "m150619721",
+   "alt": "Dark bread in a blue bowl and a block of butter on a dark plate",
+   "by": "Friedrich Haag",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Brot_003_2019_03_22.jpg",
+   "source": "Wikimedia Commons"
+  }
+ ]
+}
