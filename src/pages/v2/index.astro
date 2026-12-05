@@ -1,10 +1,9 @@
 ---
-import BookingBar from '@/components/v2/BookingBar.astro';
 import Icon from '@/components/v2/Icon.astro';
 import Navbar from '@/components/v2/Navbar.astro';
 import RoomCard from '@/components/v2/RoomCard.astro';
-import { book, hotel } from '@/config/hotel';
-import { roomsB as rooms } from '@/config/v2';
+import { hotel } from '@/config/hotel';
+import { bookB, roomsB as rooms, slug } from '@/config/v2';
 import V2Layout from '@/layouts/V2Layout.astro';
 
 const perks = [
@@ -41,6 +40,31 @@ const gallery = [
   { src: '/assets/img/hd/diffuser-1200.webp', alt: 'Diffuser aroma di meja kayu dekat jendela' },
 ];
 const suite = rooms[2];
+
+const nearby = [
+  { place: 'Gedung Sate', km: '1,1 km' },
+  { place: 'Jalan Braga', km: '2 km' },
+  { place: 'Bandara Husein Sastranegara', km: '5,6 km' },
+];
+
+const faqs = [
+  {
+    q: 'Jam berapa check-in dan check-out?',
+    a: `Check-in ${hotel.checkIn.toLowerCase()}, check-out ${hotel.checkOut.toLowerCase()}. Resepsionis buka 24 jam, jadi datang malam pun tetap bisa.`,
+  },
+  {
+    q: 'Apakah harga kamar sudah termasuk sarapan?',
+    a: `Tergantung paket yang dipilih. Sarapan bisa ditambah ${hotel.extraBreakfast} per orang.`,
+  },
+  {
+    q: 'Bagaimana cara memesan kamar?',
+    a: 'Isi tanggal dan jumlah tamu di halaman pesan. Tim kami membalas lewat email untuk konfirmasi kamar dan pembayaran.',
+  },
+  {
+    q: 'Seberapa jauh dari pusat kota?',
+    a: 'Tibera ada di Taman Cibeunying, Bandung Wetan. Gedung Sate 1,1 km dan Jalan Braga 2 km dari hotel.',
+  },
+];
 ---
 
 <V2Layout
@@ -57,9 +81,9 @@ const suite = rooms[2];
         class="absolute inset-0 -z-10 size-full object-cover"
         fetchpriority="high"
       />
-      <div class="absolute inset-0 -z-10 bg-gradient-to-b from-black/60 via-black/25 to-black/55"></div>
+      <div class="absolute inset-0 -z-10 bg-gradient-to-b from-black/65 via-black/45 to-black/60 md:via-black/25"></div>
       <Navbar />
-      <div class="mx-auto flex min-h-[80svh] max-w-5xl flex-col items-center justify-center px-5 pt-4 pb-12 text-center text-white md:pb-16">
+      <div class="mx-auto flex min-h-[72svh] max-w-5xl flex-col items-center justify-center px-5 pt-4 pb-12 text-center text-white md:pb-16">
         <p class="animate-rise inline-flex items-center gap-2 rounded-full bg-white/15 px-4 py-2 text-sm backdrop-blur">
           <Icon name="star" class="size-4 text-mauve" />
           {hotel.rating}
@@ -72,8 +96,13 @@ const suite = rooms[2];
           Hotel 18 kamar bernuansa Bali di Taman Cibeunying, 1,1 km dari Gedung Sate. Kamar mulai
           Rp426.000 per malam.
         </p>
-        <div class="animate-rise mt-10 w-full [animation-delay:360ms]">
-          <BookingBar />
+        <div class="animate-rise mt-9 flex flex-wrap justify-center gap-3 [animation-delay:360ms]">
+          <a href={bookB.href} class="btn-light h-13 px-7 text-base">
+            {bookB.label} <Icon name="arrow" class="size-4" />
+          </a>
+          <a href="/v2/kamar" class="btn-ghost h-13 px-7 text-base text-white hover:bg-white/10">
+            Lihat kamar
+          </a>
         </div>
       </div>
     </section>
@@ -109,7 +138,7 @@ const suite = rooms[2];
             bed={r.bed}
             extra={r.extra}
             price={r.price}
-            href="/v2/kamar"
+            href={`/v2/kamar#${slug(r.name)}`}
             delay={i * 100}
           />
         ))}
@@ -211,7 +240,7 @@ const suite = rooms[2];
                   {suite.price}
                   <span class="text-xs text-ink/60">/malam</span>
                 </p>
-                <a href={book.href} class="btn-primary h-9 px-4 text-sm">
+                <a href={bookB.href} class="btn-primary h-9 px-4 text-sm">
                   Pesan
                 </a>
               </div>
@@ -267,6 +296,81 @@ const suite = rooms[2];
     </div>
   </section>
 
+  <section id="lokasi" class="scroll-mt-6 px-5 py-16 md:px-10 md:py-20">
+    <div class="mx-auto grid max-w-7xl gap-6 lg:grid-cols-[1fr_1.3fr]">
+      <div
+        class="flex flex-col justify-between gap-8 rounded-[28px] bg-white p-7 md:p-10"
+        data-reveal
+      >
+        <div>
+          <p class="eyebrow">Lokasi</p>
+          <h2 class="mt-2 text-3xl md:text-5xl">Di Taman Cibeunying, dekat Gedung Sate</h2>
+          <p class="mt-4 text-lg text-ink/75">
+            {hotel.street}, {hotel.district}, {hotel.city}.
+          </p>
+        </div>
+        <ul class="grid gap-3">
+          {nearby.map((n) => (
+            <li class="flex items-center justify-between gap-4 rounded-2xl bg-cream px-5 py-4">
+              <span class="flex items-center gap-3 text-base">
+                <Icon name="pin" class="size-5 text-burgundy" />
+                {n.place}
+              </span>
+              <span class="font-display text-xl text-burgundy">{n.km}</span>
+            </li>
+          ))}
+        </ul>
+        <a href={hotel.map} class="btn-primary self-start">
+          Petunjuk arah <Icon name="arrow" class="size-4" />
+        </a>
+      </div>
+      <div
+        class="min-h-[360px] overflow-hidden rounded-[28px] bg-mauve"
+        data-reveal
+        style="--d:100ms"
+      >
+        <iframe
+          title="Peta lokasi Tibera Hotel di Taman Cibeunying"
+          src="https://www.openstreetmap.org/export/embed.html?bbox=107.6150%2C-6.9100%2C107.6330%2C-6.8960&layer=mapnik&marker=-6.9030%2C107.6240"
+          class="size-full min-h-[360px] border-0"
+          loading="lazy"
+        ></iframe>
+      </div>
+    </div>
+  </section>
+
+  <section class="px-3 md:px-5">
+    <div class="rounded-[28px] bg-mauve/70 px-5 py-14 md:px-10 md:py-16">
+      <div class="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[1fr_1.5fr]">
+        <div data-reveal>
+          <p class="eyebrow">Tanya jawab</p>
+          <h2 class="mt-2 text-3xl md:text-5xl">Sebelum kamu datang</h2>
+          <p class="mt-4 text-lg text-ink/75">
+            Yang paling sering ditanyakan tamu sebelum menginap.
+          </p>
+        </div>
+        <div class="grid gap-3">
+          {faqs.map((f, i) => (
+            <details
+              class="group rounded-2xl bg-white px-6 py-5"
+              open={i === 0}
+              data-reveal
+              style={`--d:${i * 60}ms`}
+            >
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-lg">
+                {f.q}
+                <span class="flex size-8 flex-none items-center justify-center rounded-full bg-cream text-burgundy transition group-open:rotate-45">
+                  +
+                </span>
+              </summary>
+              <p class="mt-3 text-base text-ink/75">{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="px-5 py-16 md:px-10 md:py-20">
     <div class="mx-auto grid max-w-7xl items-center gap-10 md:grid-cols-2">
       <img
@@ -283,8 +387,8 @@ const suite = rooms[2];
           Pesan langsung ke hotel. Check-in mulai 14.00, check-out sampai 12.00.
         </p>
         <div class="mt-8 flex flex-wrap gap-3">
-          <a href={book.href} class="btn-primary">
-            {book.label} <Icon name="arrow" class="size-4" />
+          <a href={bookB.href} class="btn-primary">
+            {bookB.label} <Icon name="arrow" class="size-4" />
           </a>
           <a href="/v2/kamar" class="btn-ghost text-burgundy">
             Lihat kamar
