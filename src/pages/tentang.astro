@@ -1,0 +1,121 @@
+---
+import HeroPlace from '@/components/HeroPlace.astro';
+import SiteLayout from '@/layouts/SiteLayout.astro';
+
+const values = [
+  { name: 'Integrity', line: 'Jujur dan sungguh-sungguh dalam setiap tindakan.' },
+  { name: 'Customer Focus', line: 'Kebutuhan tamu jadi yang pertama di setiap interaksi.' },
+  { name: 'Kaizen', line: 'Perbaikan kecil yang dilakukan terus-menerus.' },
+];
+---
+
+<SiteLayout
+  title="Tentang Tibera Hotel: arti nama, nilai dan komunitas"
+  description="Tibera dari kata Sunda tibra, tidur pulas. Nilai kami, jalan pagi Minggu Melangkah dan kebiasaan ramah lingkungan di hotel."
+  moments={['word-highlight']}
+  closeTitle="Karena kamu berhak tidur pulas"
+>
+  <HeroPlace
+    title="Tentang Tibera Hotel di Bandung"
+    lead="Hotel kecil di Taman Cibeunying yang dibangun untuk satu hal: tidur berkualitas."
+    img="/assets/img/tibera/lobi-1151.webp"
+    w={1151}
+    h={767}
+    pos="50% 55%"
+    alt="Lobi Tibera dengan lemari kayu, sofa dan tamu yang sedang mengobrol"
+  />
+
+  <section
+    class="section statement"
+    id="arti-nama"
+    data-moment="word-highlight"
+    aria-label="Arti nama Tibera"
+  >
+    <div class="wrap">
+      <p class="t-label">Arti nama Tibera</p>
+      <p class="mo-wh__text">
+        Tibera berasal dari kata Sunda tibra, yang berarti <strong>tidur pulas</strong> dan nyenyak.
+        Kamar, aroma dan sarapan kami atur supaya kamu terlelap dalam 15 sampai 20 menit dan bangun
+        dalam keadaan segar.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" id="nilai" aria-labelledby="nilai-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="nilai-h">Nilai kerja tim Tibera</h2>
+      </div>
+      <div class="grid grid--top">
+        <ul class="rows span-6">
+          {values.map((v) => (
+            <li>
+              <span class="rows__name">
+                {v.name}
+                <small>{v.line}</small>
+              </span>
+            </li>
+          ))}
+          <li>
+            <span class="rows__name">
+              Ramah lingkungan
+              <small>
+                Galon pengganti botol plastik, sampah dipilah, sampah organik untuk maggot.
+              </small>
+            </span>
+          </li>
+        </ul>
+        <figure class="pl-photo pl-photo--end span-6 start-7" style="--pl-r: 1.3333">
+          <img
+            src="/assets/img/tibera/ruang-makan-1266.webp"
+            width="1266"
+            height="844"
+            alt="Ruang makan dengan meja kayu panjang dan tamu yang sedang sarapan"
+            loading="lazy"
+            decoding="async"
+            data-source="client"
+            data-subject="room"
+          />
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="komunitas" aria-labelledby="komunitas-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="komunitas-h">Minggu Melangkah, jalan pagi bersama</h2>
+      </div>
+      <div class="grid grid--top">
+        <div class="span-6 stack-4">
+          <p class="t-lead">
+            Jalan pagi hari Minggu menyusuri kampung sekitar Bandung: kenal sejarah dan asal-usul
+            nama tempat, mampir ke usaha lokal dan UMKM.
+          </p>
+          <ul class="visit__rows">
+            <li>
+              <span>Biaya</span>
+              <span>Rp50.000 per orang</span>
+            </li>
+            <li>
+              <span>Termasuk</span>
+              <span>Kaos kaki, camilan dan minuman</span>
+            </li>
+          </ul>
+        </div>
+        <figure class="pl-photo pl-photo--end span-6 start-7" style="--pl-r: 1.3333">
+          <img
+            src="/assets/img/tibera/jalan-pagi-1569.webp"
+            width="1569"
+            height="1047"
+            alt="Tiga orang berjalan di jalan pinus berkabut pagi hari sambil mengangkat tangan"
+            loading="lazy"
+            decoding="async"
+            data-source="client"
+            data-subject="activity"
+          />
+        </figure>
+      </div>
+    </div>
+  </section>
+</SiteLayout>
