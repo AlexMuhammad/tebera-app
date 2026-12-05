@@ -1,0 +1,52 @@
+---
+// The place hero: one photograph under the header, the words on the ground below it.
+interface Props {
+  title: string;
+  lead: string;
+  img: string;
+  srcset?: string;
+  w: number;
+  h: number;
+  alt: string;
+  pos?: string;
+  action?: { label: string; href: string };
+}
+
+const { title, lead, img, srcset, w, h, alt, pos = '50% 50%', action } = Astro.props;
+---
+
+<section class="hero hero--place" data-enter aria-labelledby="hero-h">
+  <img
+    class="hero__bg"
+    data-phone-fill
+    src={img}
+    srcset={srcset}
+    sizes={srcset ? '(max-width: 639px) 340vw, 100vw' : undefined}
+    width={w}
+    height={h}
+    alt={alt}
+    style={`--ly-pos: ${pos}`}
+    fetchpriority="high"
+    data-source="client"
+    data-subject="room"
+  />
+  <div class="wrap">
+    <div class="hero-text">
+      <div class="hero__text">
+        <h1 id="hero-h">{title}</h1>
+        <p class="hero__lead">{lead}</p>
+        {action && (
+          <div class="btn-row">
+            <a class="btn btn--primary" href={action.href}>
+              {action.label}
+              <svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true">
+                <path class="m-arrow__stem" d="M1 6h8" />
+                <path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5" />
+              </svg>
+            </a>
+          </div>
+        )}
+      </div>
+    </div>
+  </div>
+</section>
