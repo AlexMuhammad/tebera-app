@@ -7,10 +7,10 @@ interface Props {
   image?: string;
 }
 
-const { title, description = site.description, image = '/og.png' } = Astro.props;
+const { title, description = site.description, image } = Astro.props;
 const fullTitle = title ? `${title} · ${site.name}` : site.title;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url);
-const ogImage = new URL(image, Astro.site ?? site.url);
+const ogImage = image ? new URL(image, Astro.site ?? site.url) : undefined;
 ---
 
 <title>{fullTitle}</title>
@@ -22,9 +22,9 @@ const ogImage = new URL(image, Astro.site ?? site.url);
 <meta property="og:title" content={fullTitle} />
 <meta property="og:description" content={description} />
 <meta property="og:url" content={canonical} />
-<meta property="og:image" content={ogImage} />
+{ogImage && <meta property="og:image" content={ogImage} />}
 
-<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'} />
 <meta name="twitter:title" content={fullTitle} />
 <meta name="twitter:description" content={description} />
-<meta name="twitter:image" content={ogImage} />
+{ogImage && <meta name="twitter:image" content={ogImage} />}
