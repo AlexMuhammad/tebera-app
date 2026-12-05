@@ -3,7 +3,7 @@ export const site = {
   title: 'Tebera — Hotel Reservation',
   description: 'Book your stay at Tebera.',
   locale: 'en',
-  url: 'https://tebera.example.com',
+  url: import.meta.env.PUBLIC_SITE_URL ?? 'https://tebera.example.com',
 } as const;
 
 export type Site = typeof site;
