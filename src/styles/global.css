@@ -1,6 +1,9 @@
 @import 'tailwindcss';
 
 @theme {
+  --color-burgundy: #641537;
+  --color-soft-white: #e4d5d9;
+
   --font-display: 'Helvetica Neue', Helvetica, Arial, sans-serif;
   --font-sans:
     'Avenir Next', 'Avenir', 'Nunito Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI',
