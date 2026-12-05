@@ -173,7 +173,9 @@ main > section.hero--place {
   color: var(--p-accent);
   font-weight: 500;
   text-decoration: none;
-  transition: transform 0.2s, background 0.2s;
+  transition:
+    transform 0.2s,
+    background 0.2s;
 }
 .tb-foot__btn:hover {
   background: var(--p-surface);
@@ -638,7 +640,10 @@ main > section.tb-hero {
   font-size: 16px;
   font-weight: 500;
   text-decoration: none;
-  transition: transform 0.2s, background 0.2s, color 0.2s;
+  transition:
+    transform 0.2s,
+    background 0.2s,
+    color 0.2s;
 }
 .tb-btn:hover {
   transform: translateY(-2px);
