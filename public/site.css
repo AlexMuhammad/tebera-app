@@ -556,3 +556,182 @@ main address {
   line-height: 1.55;
   color: var(--muted);
 }
+
+/* ---- hero: the headline set over the photograph's foot (boutique-hotel pattern) ---- */
+main > section.tb-hero {
+  height: auto !important;
+  min-height: 0 !important;
+  padding: var(--nav) 0 0 !important;
+  display: block !important;
+}
+.tb-hero__media {
+  position: relative;
+  isolation: isolate;
+  height: min(780px, calc(100svh - var(--nav) - 110px));
+  min-height: 520px;
+  overflow: hidden;
+  display: grid;
+  align-content: end;
+  color: #fff;
+}
+.tb-hero__img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  border-radius: 0;
+  animation: tb-hero-zoom 1.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.tb-hero__media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    to top,
+    rgb(28 14 20 / 0.78) 0%,
+    rgb(28 14 20 / 0.35) 38%,
+    rgb(28 14 20 / 0) 65%
+  );
+}
+.tb-hero__text {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 32px 56px;
+  padding-bottom: 56px;
+}
+.tb-hero__text h1 {
+  margin: 0;
+  font: 300 clamp(42px, 5.4vw, 80px) / 1.04 var(--font-display);
+  letter-spacing: -0.03em;
+  color: #fff;
+  max-width: 13ch;
+  animation: tb-rise 1s 0.15s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.tb-hero__side {
+  animation: tb-rise 1s 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.tb-hero__side p {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.55;
+  color: rgb(255 255 255 / 0.88);
+  max-width: 36ch;
+}
+.tb-hero__btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+.tb-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 50px;
+  padding: 0 24px;
+  border-radius: 999px;
+  font-size: 16px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: transform 0.2s, background 0.2s, color 0.2s;
+}
+.tb-btn:hover {
+  transform: translateY(-2px);
+}
+.tb-btn:active {
+  transform: translateY(0) scale(0.98);
+}
+.tb-btn svg {
+  width: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+}
+.tb-btn--light {
+  background: #fff;
+  color: var(--p-accent);
+}
+.tb-btn--light:hover {
+  background: var(--p-surface);
+}
+.tb-btn--ghost {
+  border: 1px solid rgb(255 255 255 / 0.6);
+  color: #fff;
+}
+.tb-btn--ghost:hover {
+  background: rgb(255 255 255 / 0.12);
+}
+.tb-hero .hero-facts {
+  margin-top: 0;
+  border-top: 0;
+  padding: 28px 0 0;
+}
+@keyframes tb-rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes tb-hero-zoom {
+  from {
+    transform: scale(1.06);
+  }
+  to {
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tb-hero__img,
+  .tb-hero__text h1,
+  .tb-hero__side {
+    animation: none;
+  }
+}
+@media (max-width: 1023px) {
+  .tb-hero__text {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding-bottom: 36px;
+  }
+}
+@media (max-width: 639px) {
+  .tb-hero__media {
+    height: calc(100svh - var(--nav) - 40px);
+    min-height: 560px;
+    max-height: 760px;
+  }
+  .tb-hero__media::after {
+    background: linear-gradient(
+      to top,
+      rgb(28 14 20 / 0.85) 0%,
+      rgb(28 14 20 / 0.45) 50%,
+      rgb(28 14 20 / 0.05) 80%
+    );
+  }
+  .tb-hero__side p {
+    font-size: 17px;
+  }
+  .tb-btn {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+}
+/* footer: the whole logo in white on the burgundy */
+.tb-foot .tb-logo__mark path {
+  stroke: #fff;
+}
+.tb-foot .tb-logo__hotel {
+  color: #fff;
+}
+.tb-foot__cols {
+  padding-bottom: 44px;
+}
