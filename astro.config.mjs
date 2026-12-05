@@ -1,13 +1,16 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import { loadEnv } from 'vite';
 
 import tailwindcss from '@tailwindcss/vite';
 
 import sitemap from '@astrojs/sitemap';
 
+const { PUBLIC_SITE_URL } = loadEnv(process.env.NODE_ENV ?? 'production', process.cwd(), '');
+
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://tebera.example.com',
+  site: PUBLIC_SITE_URL || 'https://tebera.example.com',
 
   vite: {
     plugins: [tailwindcss()],
