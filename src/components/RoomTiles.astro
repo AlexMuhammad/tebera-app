@@ -1,9 +1,9 @@
 ---
 import { rooms } from '@/config/hotel';
-import { type Lang, t } from '@/i18n/ui';
+import { type Lang, rupiah, t } from '@/i18n/ui';
 
 interface Props {
-  href: string;
+  href: (slug: string, name: string) => string;
   more: string;
   lang?: Lang;
 }
@@ -14,7 +14,7 @@ const d = t(lang);
 
 <div class="grid grid--top">
   {rooms.map((room, i) => (
-    <a class="tile span-4" href={href}>
+    <a class="tile span-4" href={href(room.slug, room.name)} id={room.slug}>
       <div class="tile__media">
         <img
           src={room.img}
@@ -27,15 +27,20 @@ const d = t(lang);
           data-source="client"
           data-subject="room"
         />
+        <ul class="tb-over__chips">
+          <li>{d.guests(room.guests)}</li>
+          <li>{d.rooms[i].bed}</li>
+        </ul>
+        <p class="tb-over__price">
+          <span>{d.from}</span>
+          <strong>{rupiah(room.price, lang)}</strong>
+          <span>{d.perNight}</span>
+        </p>
       </div>
       <div class="tile__head">
-        <h3>{d.rooms[i].name}</h3>
+        <h3>{room.name}</h3>
       </div>
-      <ul class="tb-chips">
-        {d.rooms[i].chips.map((c) => (
-          <li>{c}</li>
-        ))}
-      </ul>
+      <p class="tb-tile__line">{d.rooms[i].line}</p>
       <span class="tile__more">{more}</span>
     </a>
   ))}
