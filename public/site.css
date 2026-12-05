@@ -763,7 +763,6 @@ main > section.tb-hero {
   width: 20px;
   height: 14px;
   border-radius: 2px;
-  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.12);
   flex: none;
 }
 .tb-lang-dd {
