@@ -13,6 +13,8 @@ interface Props {
   action?: { label: string; href: string };
   secondary?: { label: string; href: string };
   facts?: readonly { value: string; label: string }[];
+  /** more photographs that take turns with the first, every 6 seconds */
+  slides?: { img: string; pos?: string }[];
 }
 
 const {
@@ -27,13 +29,13 @@ const {
   action,
   secondary,
   facts,
+  slides = [],
 } = Astro.props;
 ---
 
 <section class="hero tb-hero" data-enter aria-labelledby="hero-h">
   <div class="tb-hero__media">
     <img
-      class="tb-hero__img"
       src={img}
       srcset={srcset}
       sizes={srcset ? '100vw' : undefined}
@@ -42,7 +44,21 @@ const {
       alt={alt}
       style={`object-position: ${pos}`}
       fetchpriority="high"
+      data-slide
+      class:list={['tb-hero__img', slides.length > 0 && 'is-on']}
     />
+    {slides.map((sl) => (
+      <img
+        class="tb-hero__img tb-hero__slide"
+        src={sl.img}
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        decoding="async"
+        style={`object-position: ${sl.pos ?? '50% 50%'}`}
+        data-slide
+      />
+    ))}
     <div class="wrap tb-hero__text">
       <h1 id="hero-h">{title}</h1>
       <div class="tb-hero__side">
@@ -78,3 +94,17 @@ const {
     </div>
   )}
 </section>
+
+<script>
+  // the hero's photographs take turns: one fades in over the last every 6 seconds
+  for (const media of document.querySelectorAll('.tb-hero__media')) {
+    const imgs = [...media.querySelectorAll<HTMLImageElement>('[data-slide]')];
+    if (imgs.length < 2 || matchMedia('(prefers-reduced-motion: reduce)').matches) continue;
+    let i = 0;
+    setInterval(() => {
+      imgs[i].classList.remove('is-on');
+      i = (i + 1) % imgs.length;
+      imgs[i].classList.add('is-on');
+    }, 6000);
+  }
+</script>
