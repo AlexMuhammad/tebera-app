@@ -28,7 +28,11 @@ const { href, more } = Astro.props;
       <div class="tile__head">
         <h3>{room.name}</h3>
       </div>
-      <p class="tile__facts">{room.facts}</p>
+      <ul class="tb-chips">
+        {room.chips.map((c) => (
+          <li>{c}</li>
+        ))}
+      </ul>
       <span class="tile__more">{more}</span>
     </a>
   ))}

@@ -27,6 +27,7 @@ export const rooms = [
   {
     name: 'Deluxe Garden',
     facts: '1 ranjang double atau 2 single, dengan balkon atau teras',
+    chips: ['2 tamu', 'Double atau twin', 'Balkon atau teras'],
     img: '/assets/img/hd/kamar-garden-960.webp',
     w: 960,
     h: 640,
@@ -35,6 +36,7 @@ export const rooms = [
   {
     name: 'Deluxe Twin atau Double',
     facts: '1 ranjang double atau 2 single, meja kerja dan TV kabel',
+    chips: ['2 tamu', 'Double atau twin', 'Meja kerja'],
     img: '/assets/img/hd/kamar-twin-960.webp',
     w: 960,
     h: 640,
@@ -43,6 +45,7 @@ export const rooms = [
   {
     name: 'Suite King',
     facts: '1 ranjang double, bathtub dan shower',
+    chips: ['2 tamu', 'Ranjang double', 'Bathtub'],
     img: '/assets/img/hd/kamar-suite-960.webp',
     w: 960,
     h: 640,

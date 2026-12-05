@@ -306,3 +306,108 @@ main > section.hero--place {
     text-align: left;
   }
 }
+
+/* hero: the facts strip under the words, so the first screen ends on numbers, not on empty ground */
+.hero-facts {
+  list-style: none;
+  margin: 40px 0 0;
+  padding: 24px 0 0;
+  border-top: 1px solid color-mix(in oklab, var(--ink) 14%, transparent);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+.hero-facts li {
+  display: grid;
+  gap: 4px;
+}
+.hero-facts strong {
+  font: 400 clamp(26px, 2.6vw, 36px) / 1.1 var(--font-display);
+  letter-spacing: -0.02em;
+  color: var(--p-accent);
+}
+.hero-facts span {
+  font-size: 15px;
+  color: var(--muted);
+}
+.hero--place .btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+@media (max-width: 639px) {
+  .hero-facts {
+    grid-template-columns: 1fr 1fr;
+    gap: 20px 16px;
+    margin-top: 28px;
+  }
+}
+
+/* ---- readability: no body text under 16px, key facts highlighted ---- */
+body {
+  font-size: 17px;
+}
+main p,
+main li,
+main dd,
+main dt,
+main address {
+  font-size: max(16px, 1em);
+}
+.section-head p,
+.section-head--row p {
+  font-size: 18px;
+  line-height: 1.55;
+}
+.tile__head h3 {
+  font-size: 24px;
+}
+.tile__more {
+  font-size: 16px;
+}
+.rows > li,
+.rows .rows__name,
+.rows .rows__value,
+.visit__rows li,
+.visit__rows span,
+.hours dt,
+.hours dd {
+  font-size: 17px !important;
+}
+.rows .rows__name {
+  color: var(--p-accent);
+  font-weight: 500;
+}
+.visit__address {
+  font-size: 22px !important;
+  line-height: 1.35;
+}
+.hours dd {
+  font-weight: 500;
+}
+/* the room facts as chips */
+.tb-chips {
+  list-style: none;
+  margin: 12px 0 14px;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.tb-chips li {
+  font-size: 15px !important;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--p-accent) 9%, var(--p-bg));
+  color: var(--p-accent);
+}
+/* a highlighted fact inside a line */
+.tb-price strong,
+.section-head p strong {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 8px;
+  background: var(--p-accent);
+  color: #fff;
+  font-weight: 500;
+}
