@@ -17,8 +17,8 @@ const {
   title,
   description,
   moments = [],
-  closeTitle = 'Menginap di Bandung Wetan',
-  closeLine = `${hotel.rooms} kamar, ${hotel.floors} lantai, taman di tengah hotel.`,
+  closeTitle = 'Siap istirahat di Bandung?',
+  closeLine = `Pesan langsung ke hotel. Check-in ${hotel.checkIn.toLowerCase()}, check-out ${hotel.checkOut.toLowerCase()}.`,
   closeAction = true,
 } = Astro.props;
 const year = new Date().getFullYear();
@@ -114,59 +114,75 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
       <slot />
     </main>
 
-    <footer class="footer closing footer--visit" id="contact" aria-labelledby="close-h">
-      <div class="wrap">
-        <div class="closing__cta close--word">
-          <div class="section-head--split">
-            <div>
-              <h2 id="close-h">{closeTitle}</h2>
-              <p class="t-lead">{closeLine}</p>
-            </div>
-            {closeAction && (
-              <a class="btn btn--primary" href={book.href}>
-                {book.label}
-                <svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true">
-                  <path class="m-arrow__stem" d="M1 6h8" />
-                  <path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5" />
-                </svg>
-              </a>
-            )}
+    <footer class="tb-foot" id="contact" aria-labelledby="close-h">
+      <div class="tb-foot__box">
+        <div class="tb-foot__cta">
+          <div>
+            <h2 id="close-h">{closeTitle}</h2>
+            <p>{closeLine}</p>
           </div>
-          <p class="close__word" aria-hidden="true">
-            Tibera
-          </p>
+          {closeAction && (
+            <a class="tb-foot__btn" href={book.href}>
+              {book.label}
+              <svg viewBox="0 0 12 12" aria-hidden="true">
+                <path d="M1 6h8M4.5 2.5 8 6l-3.5 3.5" />
+              </svg>
+            </a>
+          )}
         </div>
-        <div class="closing__links">
-          <div class="grid">
-            <div class="span-6 stack-4">
-              <address class="footer__address">
-                {hotel.street},<br />
-                {hotel.district}
-              </address>
-              <p>
-                Bandara Husein Sastranegara 5,6 km.{' '}
-                <a class="link" href={hotel.map}>
-                  Petunjuk arah
-                </a>
-              </p>
-            </div>
-            <div class="span-6 start-7 stack-4">
-              <h3>Check-in dan check-out</h3>
-              <dl class="hours">
-                <dt>Check-in</dt>
-                <dd>{hotel.checkIn}</dd>
-                <dt>Check-out</dt>
-                <dd>{hotel.checkOut}</dd>
-                <dt>Resepsionis</dt>
-                <dd>24 jam</dd>
-              </dl>
-            </div>
+        <div class="tb-foot__cols">
+          <div>
+            <Logo withHotel />
+            <p class="tb-foot__blurb">
+              Hotel 18 kamar bernuansa Bali di Taman Cibeunying, Bandung.
+            </p>
           </div>
-          <div class="footer__legal">
-            <span>
-              &copy; {year} {hotel.name}
-            </span>
+          <div>
+            <h3>Halaman</h3>
+            <ul>
+              <li>
+                <a href="/">Beranda</a>
+              </li>
+              {nav.map((item) => (
+                <li>
+                  <a href={item.href}>{item.label}</a>
+                </li>
+              ))}
+              <li>
+                <a href={book.href}>{book.label}</a>
+              </li>
+            </ul>
           </div>
+          <div>
+            <h3>Alamat</h3>
+            <address>
+              {hotel.street},<br />
+              {hotel.district}, {hotel.city}
+            </address>
+            <p>
+              <a href={hotel.map}>Petunjuk arah</a>
+            </p>
+          </div>
+          <div>
+            <h3>Menginap</h3>
+            <dl class="tb-foot__hours">
+              <dt>Check-in</dt>
+              <dd>{hotel.checkIn}</dd>
+              <dt>Check-out</dt>
+              <dd>{hotel.checkOut}</dd>
+              <dt>Resepsionis</dt>
+              <dd>24 jam</dd>
+            </dl>
+          </div>
+        </div>
+        <p class="tb-foot__word" aria-hidden="true">
+          Tibera
+        </p>
+        <div class="tb-foot__legal">
+          <span>
+            &copy; {year} {hotel.name}
+          </span>
+          <a href="https://www.instagram.com/tibera.indonesia/">Instagram @tibera.indonesia</a>
         </div>
       </div>
     </footer>
