@@ -1,5 +1,6 @@
 ---
 import Logo from '@/components/Logo.astro';
+import WhatsAppFloat from '@/components/WhatsAppFloat.astro';
 import { book, hotel, nav } from '@/config/hotel';
 
 interface Props {
@@ -200,5 +201,6 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
     <script is:inline type="module" src="/assets/system.js"></script>
     <script is:inline type="module" src="/assets/motion/motion.js"></script>
     <script is:inline type="module" src="/assets/layout/layout.js"></script>
+    <WhatsAppFloat />
   </body>
 </html>
