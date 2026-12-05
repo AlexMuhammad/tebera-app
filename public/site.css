@@ -411,3 +411,82 @@ main address {
   color: #fff;
   font-weight: 500;
 }
+
+/* ---- home: the four reasons as a calm 2x2, the nearby places as a short list ---- */
+.tb-perks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px 28px;
+  align-content: start;
+}
+.tb-perks li {
+  padding-top: 18px;
+  border-top: 1px solid color-mix(in oklab, var(--ink) 14%, transparent);
+}
+.tb-perks h3 {
+  margin: 0;
+  font: 400 21px/1.25 var(--font-display);
+  letter-spacing: -0.01em;
+  color: var(--p-accent);
+}
+.tb-perks p {
+  margin: 8px 0 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.visit--card {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.tb-near {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.tb-near li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 14px 0;
+  border-top: 1px solid color-mix(in oklab, var(--ink) 12%, transparent);
+  font-size: 17px !important;
+}
+.tb-near strong {
+  font: 400 22px/1 var(--font-display);
+  color: var(--p-accent);
+  white-space: nowrap;
+}
+.hero-facts {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+@media (max-width: 639px) {
+  .tb-perks {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .hero-facts {
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+  }
+  .hero-facts strong {
+    font-size: 22px;
+  }
+  .hero-facts span {
+    font-size: 13px;
+  }
+}
+@media (max-width: 639px) {
+  .tb-chips {
+    gap: 6px;
+  }
+  .tb-chips li {
+    font-size: 13px !important;
+    padding: 4px 10px;
+  }
+}

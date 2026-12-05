@@ -3,16 +3,42 @@ import HeroPlace from '@/components/HeroPlace.astro';
 import RoomTiles from '@/components/RoomTiles.astro';
 import { book, hotel } from '@/config/hotel';
 import SiteLayout from '@/layouts/SiteLayout.astro';
+
+const perks = [
+  {
+    title: 'Kamar untuk tidur pulas',
+    text: 'Aroma diffuser, teh chamomile hangat dan camilan malam sudah menunggu di kamar.',
+  },
+  {
+    title: 'Dekat pusat kota',
+    text: 'Jalan Braga 2 km dari hotel, dengan banyak kuliner Bandung di sekitarnya.',
+  },
+  {
+    title: 'Resepsionis 24 jam',
+    text: 'Datang larut malam pun tetap disambut. Keamanan berjaga sepanjang hari.',
+  },
+  {
+    title: 'Sarapan di hotel',
+    text: `Tambah sarapan ${hotel.extraBreakfast} per orang, disajikan di ruang makan hotel.`,
+  },
+];
+
+const nearby = [
+  { place: 'Gedung Sate', km: '1,1 km' },
+  { place: 'Jalan Braga', km: '2 km' },
+  { place: 'Bandara Husein Sastranegara', km: '5,6 km' },
+];
 ---
 
 <SiteLayout
-  title="Tibera Hotel: hotel 18 kamar di Taman Cibeunying, Bandung"
-  description="Hotel kecil bergaya Bali di Bandung Wetan, dekat Gedung Sate dan Jalan Braga. Pesan kamar Deluxe Garden, Deluxe Twin atau Suite King."
+  title="Tibera Hotel: hotel bernuansa Bali di Taman Cibeunying, Bandung"
+  description="Hotel 18 kamar bernuansa Bali di Bandung Wetan, 1,1 km dari Gedung Sate. Kamar mulai Rp426.000 per malam."
+  closeLine="Pesan langsung ke hotel. Tim kami membalas lewat email untuk konfirmasi kamar."
   moments={['picture-develops']}
 >
   <HeroPlace
     title="Tidur pulas di tengah Kota Bandung"
-    lead="Hotel 18 kamar bernuansa Bali di Taman Cibeunying. 1,1 km ke Gedung Sate, kamar mulai Rp426.000 per malam."
+    lead="Hotel 18 kamar bernuansa Bali di Taman Cibeunying, Bandung."
     img="/assets/img/hd/hero-kamar-kayu-1600.webp"
     srcset="/assets/img/hd/hero-kamar-kayu-1600.webp 1600w, /assets/img/hd/hero-kamar-kayu-2400.webp 2400w"
     w={2400}
@@ -22,77 +48,19 @@ import SiteLayout from '@/layouts/SiteLayout.astro';
     action={book}
     secondary={{ label: 'Lihat kamar', href: '/kamar' }}
     facts={[
-      { value: '8,7/10', label: 'Traveloka, 2.913 ulasan' },
-      { value: '18 kamar', label: 'Di 3 lantai, ada taman' },
+      { value: '8,7/10', label: 'Rating Traveloka dari 2.913 ulasan' },
       { value: '1,1 km', label: 'Ke Gedung Sate' },
-      { value: 'Rp426rb', label: 'Harga mulai per malam' },
+      { value: 'Rp426rb', label: 'Harga kamar mulai per malam' },
     ]}
   />
-
-  <section class="section" id="lokasi" data-place="visit" aria-labelledby="lokasi-h">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="lokasi-h">Di Taman Cibeunying, dekat Gedung Sate</h2>
-      </div>
-      <div class="grid grid--top">
-        <div class="visit visit--card span-6">
-          <div class="visit__cols">
-            <div class="visit__col stack-4">
-              <address class="visit__address">
-                {hotel.street}
-                <br />
-                {hotel.district}, {hotel.city}
-              </address>
-              <a class="link" href={hotel.map}>
-                Petunjuk arah
-              </a>
-            </div>
-            <div class="visit__col">
-              <dl class="hours">
-                <dt>Check-in</dt>
-                <dd>{hotel.checkIn}</dd>
-                <dt>Check-out</dt>
-                <dd>{hotel.checkOut}</dd>
-                <dt>Resepsionis</dt>
-                <dd>24 jam</dd>
-              </dl>
-            </div>
-          </div>
-          <ul class="visit__rows">
-            <li>
-              <span>Dekat</span>
-              <span>Gedung Sate 1,1 km, Jalan Braga 2 km</span>
-            </li>
-            <li>
-              <span>Ulasan tamu</span>
-              <span>{hotel.rating}</span>
-            </li>
-          </ul>
-        </div>
-        <figure class="pl-photo pl-photo--end span-6 start-7" style="--pl-r: 1">
-          <img
-            src="/assets/img/hd/pintu-masuk-1600.webp"
-            width="1600"
-            height="1067"
-            alt="Pintu kayu melengkung di teras putih, diapit tanaman hijau"
-            loading="lazy"
-            decoding="async"
-            style="--pos: 50% 40%"
-            data-source="client"
-            data-subject="shopfront"
-          />
-        </figure>
-      </div>
-    </div>
-  </section>
 
   <section class="section" id="kamar" aria-labelledby="kamar-h">
     <div class="wrap">
       <div class="section-head section-head--row">
         <div>
           <h2 id="kamar-h">Pilih kamar yang pas</h2>
-          <p class="tb-price">
-            <strong>Mulai Rp426.000</strong> per malam, harga mengikuti tanggal menginap.
+          <p>
+            Tiga tipe kamar dengan seprai putih dan kayu hangat. Harga mengikuti tanggal menginap.
           </p>
         </div>
         <a class="link" href="/kamar">
@@ -105,36 +73,21 @@ import SiteLayout from '@/layouts/SiteLayout.astro';
 
   <section class="section" id="tidur" aria-labelledby="tidur-h">
     <div class="wrap">
-      <div class="section-head section-head--row">
-        <div>
-          <h2 id="tidur-h">Setiap kamar disiapkan untuk tidur nyenyak</h2>
-          <p>
-            Nama Tibera diambil dari kata Sunda tibra, artinya tidur pulas. Di kamar sudah ada aroma
-            diffuser, minuman hangat dan camilan malam.
-          </p>
-        </div>
-        <a class="link" href="/kamar#fasilitas">
-          Lihat fasilitas
-        </a>
+      <div class="section-head">
+        <h2 id="tidur-h">Hotel kecil yang serius soal tidur</h2>
+        <p>
+          Nama Tibera diambil dari kata Sunda tibra, artinya tidur pulas. Semua di hotel ini
+          disiapkan untuk itu.
+        </p>
       </div>
       <div class="grid grid--top">
-        <ul class="rows span-6">
-          <li>
-            <span class="rows__name">Aroma diffuser</span>
-            <span class="rows__value">Sereh, pandan, lavender, vanilla, chamomile</span>
-          </li>
-          <li>
-            <span class="rows__name">Minuman malam</span>
-            <span class="rows__value">Teh lavender, teh chamomile, bandrek</span>
-          </li>
-          <li>
-            <span class="rows__name">Suara</span>
-            <span class="rows__value">Suara alam</span>
-          </li>
-          <li>
-            <span class="rows__name">Camilan</span>
-            <span class="rows__value">Oatmeal, yogurt, pisang, almond</span>
-          </li>
+        <ul class="tb-perks span-6">
+          {perks.map((p) => (
+            <li>
+              <h3>{p.title}</h3>
+              <p>{p.text}</p>
+            </li>
+          ))}
         </ul>
         <figure class="develop span-6 start-7" data-moment="picture-develops">
           <img
@@ -146,6 +99,46 @@ import SiteLayout from '@/layouts/SiteLayout.astro';
             decoding="async"
             data-source="client"
             data-subject="room"
+          />
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="lokasi" data-place="visit" aria-labelledby="lokasi-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="lokasi-h">Di Taman Cibeunying, dekat Gedung Sate</h2>
+      </div>
+      <div class="grid grid--top">
+        <div class="visit visit--card span-6">
+          <address class="visit__address">
+            {hotel.street},<br />
+            {hotel.district}, {hotel.city}
+          </address>
+          <ul class="tb-near">
+            {nearby.map((n) => (
+              <li>
+                <span>{n.place}</span>
+                <strong>{n.km}</strong>
+              </li>
+            ))}
+          </ul>
+          <a class="link" href={hotel.map}>
+            Petunjuk arah
+          </a>
+        </div>
+        <figure class="pl-photo pl-photo--end span-6 start-7" style="--pl-r: 1">
+          <img
+            src="/assets/img/hd/pintu-masuk-1600.webp"
+            width="1600"
+            height="1067"
+            alt="Pintu kayu melengkung di teras putih, diapit tanaman hijau"
+            loading="lazy"
+            decoding="async"
+            style="--pos: 50% 40%"
+            data-source="client"
+            data-subject="shopfront"
           />
         </figure>
       </div>
